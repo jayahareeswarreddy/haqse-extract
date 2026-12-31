@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+out/
+checkpoints/
+*.log
+# regenerate with: python generate.py  (deterministic, seed 7)
+data/train.jsonl
+# trained weights live on Hugging Face; Kaggle download folders
+adapters/
+kaggle_out*/

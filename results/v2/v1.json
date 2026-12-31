@@ -1,0 +1,1545 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "adapter": "adapters/v1",
+ "results": {
+  "test": {
+   "summary": {
+    "n": 37,
+    "strict_valid_rate": 0.8378,
+    "parseable_rate": 1.0,
+    "exact_match": 0.5946,
+    "field_accuracy": 0.9514,
+    "recall_of_stated": 0.8828,
+    "wrong_value_rate": 0.0,
+    "hallucination_rate": 0.0044
+   },
+   "fields": {
+    "age": {
+     "accuracy": 1.0,
+     "recall": 1.0,
+     "hallucination": 0.0
+    },
+    "gender": {
+     "accuracy": 0.6757,
+     "recall": 0.2,
+     "hallucination": 0.0
+    },
+    "state": {
+     "accuracy": 1.0,
+     "recall": 1.0,
+     "hallucination": 0.0
+    },
+    "area": {
+     "accuracy": 0.9459,
+     "recall": 0.8462,
+     "hallucination": 0.0
+    },
+    "marital_status": {
+     "accuracy": 0.973,
+     "recall": 0.9167,
+     "hallucination": 0.0
+    },
+    "annual_income_inr": {
+     "accuracy": 0.9459,
+     "recall": 0.9286,
+     "hallucination": 0.0435
+    },
+    "category": {
+     "accuracy": 1.0,
+     "recall": 1.0,
+     "hallucination": 0.0
+    },
+    "disability_percent": {
+     "accuracy": 1.0,
+     "recall": 1.0,
+     "hallucination": 0.0
+    },
+    "bpl_card": {
+     "accuracy": 1.0,
+     "recall": 1.0,
+     "hallucination": 0.0
+    },
+    "occupation": {
+     "accuracy": 0.973,
+     "recall": 0.9474,
+     "hallucination": 0.0
+    }
+   },
+   "breakdown": {
+    "lang:en": {
+     "n": 21,
+     "exact_match": 0.7619,
+     "field_accuracy": 0.9714,
+     "hallucination_rate": 0.0082
+    },
+    "lang:hi": {
+     "n": 16,
+     "exact_match": 0.375,
+     "field_accuracy": 0.925,
+     "hallucination_rate": 0.0
+    },
+    "probe:ambiguity": {
+     "n": 1,
+     "exact_match": 0.0,
+     "field_accuracy": 0.9,
+     "hallucination_rate": 0.1111
+    },
+    "probe:distractor": {
+     "n": 5,
+     "exact_match": 0.8,
+     "field_accuracy": 0.96,
+     "hallucination_rate": 0.0
+    },
+    "probe:empty": {
+     "n": 2,
+     "exact_match": 1.0,
+     "field_accuracy": 1.0,
+     "hallucination_rate": 0.0
+    },
+    "probe:format": {
+     "n": 24,
+     "exact_match": 0.4583,
+     "field_accuracy": 0.9375,
+     "hallucination_rate": 0.0
+    },
+    "probe:negation": {
+     "n": 5,
+     "exact_match": 1.0,
+     "field_accuracy": 1.0,
+     "hallucination_rate": 0.0
+    }
+   },
+   "seconds_per_example": 0.51,
+   "examples": [
+    {
+     "id": "test-0",
+     "lang": "en",
+     "probe": "distractor",
+     "text": "I am 67 years old, a widow living in a village in Telangana. My son sends me about ₹3,000 a month.",
+     "gold": {
+      "age": 67,
+      "gender": "female",
+      "state": "Telangana",
+      "area": "rural",
+      "marital_status": "widowed",
+      "annual_income_inr": 36000,
+      "category": null,
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": null
+     },
+     "output": "{\"age\": 67, \"gender\": null, \"state\": \"Telangana\", \"area\": \"rural\", \"marital_status\": \"widowed\", \"annual_income_inr\": null, \"category\": null, \"disability_percent\": null, \"bpl_card\": null, \"occupation\": null}"
+    },
+    {
+     "id": "test-1",
+     "lang": "en",
+     "probe": "format",
+     "text": "Hi, I'm a 45 year old farmer from Maharashtra. We have 3 acres. Household income is around 1.5 lakh per year. We do have a BPL card.",
+     "gold": {
+      "age": 45,
+      "gender": null,
+      "state": "Maharashtra",
+      "area": null,
+      "marital_status": null,
+      "annual_income_inr": 150000,
+      "category": null,
+      "disability_percent": null,
+      "bpl_card": true,
+      "occupation": "farmer"
+     },
+     "output": "{\"age\": 45, \"gender\": null, \"state\": \"Maharashtra\", \"area\": null, \"marital_status\": null, \"annual_income_inr\": 150000, \"category\": null, \"disability_percent\": null, \"bpl_card\": true, \"occupation\": \"farmer\"}"
+    },
+    {
+     "id": "test-2",
+     "lang": "en",
+     "probe": "negation",
+     "text": "I'm single and unemployed, 24 years old, living in the city in Karnataka. I don't have any disability.",
+     "gold": {
+      "age": 24,
+      "gender": null,
+      "state": "Karnataka",
+      "area": "urban",
+      "marital_status": "unmarried",
+      "annual_income_inr": null,
+      "category": null,
+      "disability_percent": 0,
+      "bpl_card": null,
+      "occupation": "unemployed"
+     },
+     "output": "{\"age\": 24, \"gender\": null, \"state\": \"Karnataka\", \"area\": \"urban\", \"marital_status\": \"unmarried\", \"annual_income_inr\": null, \"category\": null, \"disability_percent\": 0, \"bpl_card\": null, \"occupation\": \"unemployed\"}"
+    },
+    {
+     "id": "test-3",
+     "lang": "en",
+     "probe": "format",
+     "text": "I'm a widow, 58, from Odisha, belong to a scheduled caste family and I have no job.",
+     "gold": {
+      "age": 58,
+      "gender": "female",
+      "state": "Odisha",
+      "area": null,
+      "marital_status": "widowed",
+      "annual_income_inr": null,
+      "category": "sc",
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": "unemployed"
+     },
+     "output": "{\"age\": 58, \"gender\": null, \"state\": \"Odisha\", \"area\": null, \"marital_status\": \"widowed\", \"annual_income_inr\": null, \"category\": \"sc\", \"disability_percent\": null, \"bpl_card\": null, \"occupation\": \"unemployed\"}"
+    },
+    {
+     "id": "test-4",
+     "lang": "en",
+     "probe": "ambiguity",
+     "text": "I work as a daily wage labourer. I earn around 400 rupees a day.",
+     "gold": {
+      "age": null,
+      "gender": null,
+      "state": null,
+      "area": null,
+      "marital_status": null,
+      "annual_income_inr": null,
+      "category": null,
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": "daily_wage_worker"
+     },
+     "output": "{\"age\": null, \"gender\": null, \"state\": null, \"area\": null, \"marital_status\": null, \"annual_income_inr\": 48000, \"category\": null, \"disability_percent\": null, \"bpl_card\": null, \"occupation\": \"daily_wage_worker\"}"
+    },
+    {
+     "id": "test-5",
+     "lang": "en",
+     "probe": "format",
+     "text": "I am a 30 percent disabled man, 41, and my family earns Rs 8000 per month.",
+     "gold": {
+      "age": 41,
+      "gender": "male",
+      "state": null,
+      "area": null,
+      "marital_status": null,
+      "annual_income_inr": 96000,
+      "category": null,
+      "disability_percent": 30,
+      "bpl_card": null,
+      "occupation": null
+     },
+     "output": "{\"age\": 41, \"gender\": \"male\", \"state\": null, \"area\": null, \"marital_status\": null, \"annual_income_inr\": 96000, \"category\": null, \"disability_percent\": 30, \"bpl_card\": null, \"occupation\": null}"
+    },
+    {
+     "id": "test-6",
+     "lang": "en",
+     "probe": "format",
+     "text": "We are OBC, live in rural Tamil Nadu. I'm a 35 year old homemaker with two kids. Our family earns ₹12,000 a month.",
+     "gold": {
+      "age": 35,
+      "gender": null,
+      "state": "Tamil Nadu",
+      "area": "rural",
+      "marital_status": null,
+      "annual_income_inr": 144000,
+      "category": "obc",
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": "homemaker"
+     },
+     "output": "{\"age\": 35, \"gender\": null, \"state\": \"Tamil Nadu\", \"area\": null, \"marital_status\": null, \"annual_income_inr\": 144000, \"category\": \"obc\", \"disability_percent\": null, \"bpl_card\": null, \"occupation\": \"homemaker\"}"
+    },
+    {
+     "id": "test-7",
+     "lang": "en",
+     "probe": "format",
+     "text": "I'm 19, studying in college, from an ST family in Jharkhand. Family income is about ₹90,000 a year.",
+     "gold": {
+      "age": 19,
+      "gender": null,
+      "state": "Jharkhand",
+      "area": null,
+      "marital_status": null,
+      "annual_income_inr": 90000,
+      "category": "st",
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": "student"
+     },
+     "output": "{\"age\": 19, \"gender\": null, \"state\": \"Jharkhand\", \"area\": null, \"marital_status\": null, \"annual_income_inr\": 90000, \"category\": \"st\", \"disability_percent\": null, \"bpl_card\": null, \"occupation\": \"student\"}"
+    },
+    {
+     "id": "test-8",
+     "lang": "en",
+     "probe": "format",
+     "text": "Retired government clerk, 63, living in the city in Kerala. Pension is ₹15,000 a month. We are not BPL.",
+     "gold": {
+      "age": 63,
+      "gender": null,
+      "state": "Kerala",
+      "area": "urban",
+      "marital_status": null,
+      "annual_income_inr": 180000,
+      "category": null,
+      "disability_percent": null,
+      "bpl_card": false,
+      "occupation": "retired"
+     },
+     "output": "{\"age\": 63, \"gender\": null, \"state\": \"Kerala\", \"area\": \"urban\", \"marital_status\": null, \"annual_income_inr\": 180000, \"category\": null, \"disability_percent\": null, \"bpl_card\": false, \"occupation\": \"retired\"}"
+    },
+    {
+     "id": "test-9",
+     "lang": "en",
+     "probe": "format",
+     "text": "I am a divorced woman aged 40. I run a small tailoring shop. I live in a village in Rajasthan.",
+     "gold": {
+      "age": 40,
+      "gender": "female",
+      "state": "Rajasthan",
+      "area": "rural",
+      "marital_status": "divorced",
+      "annual_income_inr": null,
+      "category": null,
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": "self_employed"
+     },
+     "output": "{\"age\": 40, \"gender\": \"female\", \"state\": \"Rajasthan\", \"area\": \"rural\", \"marital_status\": \"divorced\", \"annual_income_inr\": null, \"category\": null, \"disability_percent\": null, \"bpl_card\": null, \"occupation\": \"self_employed\"}"
+    },
+    {
+     "id": "test-10",
+     "lang": "en",
+     "probe": "distractor",
+     "text": "I'm 70. My son is 35 and works in Maharashtra. We live in Uttar Pradesh.",
+     "gold": {
+      "age": 70,
+      "gender": null,
+      "state": "Uttar Pradesh",
+      "area": null,
+      "marital_status": null,
+      "annual_income_inr": null,
+      "category": null,
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": null
+     },
+     "output": "{\"age\": 70, \"gender\": null, \"state\": \"Uttar Pradesh\", \"area\": null, \"marital_status\": null, \"annual_income_inr\": null, \"category\": null, \"disability_percent\": null, \"bpl_card\": null}"
+    },
+    {
+     "id": "test-11",
+     "lang": "en",
+     "probe": "empty",
+     "text": "Please tell me about pension schemes.",
+     "gold": {
+      "age": null,
+      "gender": null,
+      "state": null,
+      "area": null,
+      "marital_status": null,
+      "annual_income_inr": null,
+      "category": null,
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": null
+     },
+     "output": "{\"age\": null, \"gender\": null, \"state\": null, \"area\": null, \"marital_status\": null, \"annual_income_inr\": null, \"category\": null, \"disability_percent\": null, \"bpl_card\": null, \"occupation\": null}"
+    },
+    {
+     "id": "test-12",
+     "lang": "en",
+     "probe": "format",
+     "text": "I am 52, married, general category, salaried employee, living in an urban area of Punjab, household income 6 lakh a year.",
+     "gold": {
+      "age": 52,
+      "gender": null,
+      "state": "Punjab",
+      "area": "urban",
+      "marital_status": "married",
+      "annual_income_inr": 600000,
+      "category": "general",
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": "salaried"
+     },
+     "output": "{\"age\": 52, \"gender\": null, \"state\": \"Punjab\", \"area\": \"urban\", \"marital_status\": \"married\", \"annual_income_inr\": 600000, \"category\": \"general\", \"disability_percent\": null, \"bpl_card\": null, \"occupation\": \"salaried\"}"
+    },
+    {
+     "id": "test-13",
+     "lang": "en",
+     "probe": "negation",
+     "text": "I have a BPL card and no disability. That's all I can say.",
+     "gold": {
+      "age": null,
+      "gender": null,
+      "state": null,
+      "area": null,
+      "marital_status": null,
+      "annual_income_inr": null,
+      "category": null,
+      "disability_percent": 0,
+      "bpl_card": true,
+      "occupation": null
+     },
+     "output": "{\"age\": null, \"gender\": null, \"state\": null, \"area\": null, \"marital_status\": null, \"annual_income_inr\": null, \"category\": null, \"disability_percent\": 0, \"bpl_card\": true, \"occupation\": null}"
+    },
+    {
+     "id": "test-14",
+     "lang": "en",
+     "probe": "format",
+     "text": "I am sixty years old and we are from West Bengal.",
+     "gold": {
+      "age": 60,
+      "gender": null,
+      "state": "West Bengal",
+      "area": null,
+      "marital_status": null,
+      "annual_income_inr": null,
+      "category": null,
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": null
+     },
+     "output": "{\"age\": 60, \"gender\": null, \"state\": \"West Bengal\", \"area\": null, \"marital_status\": null, \"annual_income_inr\": null, \"category\": null, \"disability_percent\": null, \"bpl_card\": null}"
+    },
+    {
+     "id": "test-15",
+     "lang": "en",
+     "probe": "format",
+     "text": "monthly income twelve thousand rupees, farmer, 55, andhra pradesh",
+     "gold": {
+      "age": 55,
+      "gender": null,
+      "state": "Andhra Pradesh",
+      "area": null,
+      "marital_status": null,
+      "annual_income_inr": 144000,
+      "category": null,
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": "farmer"
+     },
+     "output": "{\"age\": 55, \"gender\": null, \"state\": \"Andhra Pradesh\", \"area\": null, \"marital_status\": null, \"annual_income_inr\": 144000, \"category\": null, \"disability_percent\": null, \"bpl_card\": null, \"occupation\": \"farmer\"}"
+    },
+    {
+     "id": "test-16",
+     "lang": "en",
+     "probe": "format",
+     "text": "I am 29 and my spouse and I earn 30k monthly in total. We live in urban Gujarat.",
+     "gold": {
+      "age": 29,
+      "gender": null,
+      "state": "Gujarat",
+      "area": "urban",
+      "marital_status": "married",
+      "annual_income_inr": 360000,
+      "category": null,
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": null
+     },
+     "output": "{\"age\": 29, \"gender\": null, \"state\": \"Gujarat\", \"area\": \"urban\", \"marital_status\": null, \"annual_income_inr\": 360000, \"category\": null, \"disability_percent\": null, \"bpl_card\": null, \"occupation\": null}"
+    },
+    {
+     "id": "test-17",
+     "lang": "en",
+     "probe": "format",
+     "text": "Age: 66, Female, Assam, rural, ST, disability 80%",
+     "gold": {
+      "age": 66,
+      "gender": "female",
+      "state": "Assam",
+      "area": "rural",
+      "marital_status": null,
+      "annual_income_inr": null,
+      "category": "st",
+      "disability_percent": 80,
+      "bpl_card": null,
+      "occupation": null
+     },
+     "output": "{\"age\": 66, \"gender\": \"female\", \"state\": \"Assam\", \"area\": \"rural\", \"marital_status\": null, \"annual_income_inr\": null, \"category\": \"st\", \"disability_percent\": 80, \"bpl_card\": null, \"occupation\": null}"
+    },
+    {
+     "id": "test-18",
+     "lang": "en",
+     "probe": "distractor",
+     "text": "My brother lives in Delhi and my neighbour is on a pension. I am 61 and unemployed.",
+     "gold": {
+      "age": 61,
+      "gender": null,
+      "state": null,
+      "area": null,
+      "marital_status": null,
+      "annual_income_inr": null,
+      "category": null,
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": "unemployed"
+     },
+     "output": "{\"age\": 61, \"gender\": null, \"state\": null, \"area\": null, \"marital_status\": null, \"annual_income_inr\": null, \"category\": null, \"disability_percent\": null, \"bpl_card\": null, \"occupation\": \"unemployed\"}"
+    },
+    {
+     "id": "test-19",
+     "lang": "en",
+     "probe": "negation",
+     "text": "I lost my spouse last year. I am 72 and I am not disabled in any way.",
+     "gold": {
+      "age": 72,
+      "gender": null,
+      "state": null,
+      "area": null,
+      "marital_status": "widowed",
+      "annual_income_inr": null,
+      "category": null,
+      "disability_percent": 0,
+      "bpl_card": null,
+      "occupation": null
+     },
+     "output": "{\"age\": 72, \"gender\": null, \"state\": null, \"area\": null, \"marital_status\": \"widowed\", \"annual_income_inr\": null, \"category\": null, \"disability_percent\": 0, \"bpl_card\": null, \"occupation\": null}"
+    },
+    {
+     "id": "test-20",
+     "lang": "en",
+     "probe": "format",
+     "text": "Our household earns 2 lakhs a year and I am a daily wage worker in Bihar, 38 years old.",
+     "gold": {
+      "age": 38,
+      "gender": null,
+      "state": "Bihar",
+      "area": null,
+      "marital_status": null,
+      "annual_income_inr": 200000,
+      "category": null,
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": "daily_wage_worker"
+     },
+     "output": "{\"age\": 38, \"gender\": null, \"state\": \"Bihar\", \"area\": null, \"marital_status\": null, \"annual_income_inr\": 200000, \"category\": null, \"disability_percent\": null, \"bpl_card\": null, \"occupation\": \"daily_wage_worker\"}"
+    },
+    {
+     "id": "test-21",
+     "lang": "hi",
+     "probe": "format",
+     "text": "मेरी उम्र 65 साल है और मैं एक विधवा हूँ। मैं बिहार के एक गाँव में रहती हूँ।",
+     "gold": {
+      "age": 65,
+      "gender": "female",
+      "state": "Bihar",
+      "area": "rural",
+      "marital_status": "widowed",
+      "annual_income_inr": null,
+      "category": null,
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": null
+     },
+     "output": "{\"age\": 65, \"gender\": null, \"state\": \"Bihar\", \"area\": \"rural\", \"marital_status\": \"widowed\", \"annual_income_inr\": null, \"category\": null, \"disability_percent\": null, \"bpl_card\": null, \"occupation\": null}"
+    },
+    {
+     "id": "test-22",
+     "lang": "hi",
+     "probe": "format",
+     "text": "मैं किसान हूँ, उम्र 50 साल। हमारी सालाना आमदनी 80000 रुपये है।",
+     "gold": {
+      "age": 50,
+      "gender": null,
+      "state": null,
+      "area": null,
+      "marital_status": null,
+      "annual_income_inr": 80000,
+      "category": null,
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": "farmer"
+     },
+     "output": "{\"age\": 50, \"gender\": null, \"state\": null, \"area\": null, \"marital_status\": null, \"annual_income_inr\": 80000, \"category\": null, \"disability_percent\": null, \"bpl_card\": null, \"occupation\": \"farmer\"}"
+    },
+    {
+     "id": "test-23",
+     "lang": "hi",
+     "probe": "format",
+     "text": "मुझे 40 प्रतिशत विकलांगता है। मैं मध्य प्रदेश में रहता हूँ। मेरे पास बीपीएल कार्ड है।",
+     "gold": {
+      "age": null,
+      "gender": "male",
+      "state": "Madhya Pradesh",
+      "area": null,
+      "marital_status": null,
+      "annual_income_inr": null,
+      "category": null,
+      "disability_percent": 40,
+      "bpl_card": true,
+      "occupation": null
+     },
+     "output": "{\"age\": null, \"gender\": null, \"state\": \"Madhya Pradesh\", \"area\": null, \"marital_status\": null, \"annual_income_inr\": null, \"category\": null, \"disability_percent\": 40, \"bpl_card\": true, \"occupation\": null}"
+    },
+    {
+     "id": "test-24",
+     "lang": "hi",
+     "probe": "format",
+     "text": "नमस्ते, मैं 28 साल का हूँ, बेरोज़गार हूँ और शहर में रहता हूँ। मेरा परिवार महीने में 10000 रुपये कमाता है।",
+     "gold": {
+      "age": 28,
+      "gender": "male",
+      "state": null,
+      "area": "urban",
+      "marital_status": null,
+      "annual_income_inr": 120000,
+      "category": null,
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": "unemployed"
+     },
+     "output": "{\"age\": 28, \"gender\": null, \"state\": null, \"area\": \"urban\", \"marital_status\": null, \"annual_income_inr\": 120000, \"category\": null, \"disability_percent\": null, \"bpl_card\": null, \"occupation\": \"unemployed\"}"
+    },
+    {
+     "id": "test-25",
+     "lang": "hi",
+     "probe": "negation",
+     "text": "हम अनुसूचित जाति से हैं। हमारे पास बीपीएल कार्ड नहीं है।",
+     "gold": {
+      "age": null,
+      "gender": null,
+      "state": null,
+      "area": null,
+      "marital_status": null,
+      "annual_income_inr": null,
+      "category": "sc",
+      "disability_percent": null,
+      "bpl_card": false,
+      "occupation": null
+     },
+     "output": "{\"age\": null, \"gender\": null, \"state\": null, \"area\": null, \"marital_status\": null, \"annual_income_inr\": null, \"category\": \"sc\", \"disability_percent\": null, \"bpl_card\": false, \"occupation\": null}"
+    },
+    {
+     "id": "test-26",
+     "lang": "hi",
+     "probe": "format",
+     "text": "मेरे पति का देहांत हो गया है। मेरी उम्र 55 साल है, हरियाणा में रहती हूँ।",
+     "gold": {
+      "age": 55,
+      "gender": "female",
+      "state": "Haryana",
+      "area": null,
+      "marital_status": "widowed",
+      "annual_income_inr": null,
+      "category": null,
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": null
+     },
+     "output": "{\"age\": 55, \"gender\": null, \"state\": \"Haryana\", \"area\": null, \"marital_status\": \"widowed\", \"annual_income_inr\": null, \"category\": null, \"disability_percent\": null, \"bpl_card\": null}"
+    },
+    {
+     "id": "test-27",
+     "lang": "hi",
+     "probe": "format",
+     "text": "मैं छात्रा हूँ, 20 साल की। ओबीसी वर्ग से हूँ।",
+     "gold": {
+      "age": 20,
+      "gender": "female",
+      "state": null,
+      "area": null,
+      "marital_status": null,
+      "annual_income_inr": null,
+      "category": "obc",
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": "student"
+     },
+     "output": "{\"age\": 20, \"gender\": null, \"state\": null, \"area\": null, \"marital_status\": null, \"annual_income_inr\": null, \"category\": \"obc\", \"disability_percent\": null, \"bpl_card\": null, \"occupation\": \"student\"}"
+    },
+    {
+     "id": "test-28",
+     "lang": "hi",
+     "probe": "distractor",
+     "text": "मेरा बेटा 30 साल का है और दिल्ली में काम करता है। मेरी उम्र 68 साल है।",
+     "gold": {
+      "age": 68,
+      "gender": null,
+      "state": null,
+      "area": null,
+      "marital_status": null,
+      "annual_income_inr": null,
+      "category": null,
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": null
+     },
+     "output": "{\"age\": 68, \"gender\": null, \"state\": null, \"area\": null, \"marital_status\": null, \"annual_income_inr\": null, \"category\": null, \"disability_percent\": null, \"bpl_card\": null}"
+    },
+    {
+     "id": "test-29",
+     "lang": "hi",
+     "probe": "format",
+     "text": "मैं दिहाड़ी मज़दूर हूँ और महीने में लगभग 9000 रुपये कमाता हूँ। राजस्थान से हूँ।",
+     "gold": {
+      "age": null,
+      "gender": "male",
+      "state": "Rajasthan",
+      "area": null,
+      "marital_status": null,
+      "annual_income_inr": 108000,
+      "category": null,
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": "daily_wage_worker"
+     },
+     "output": "{\"age\": null, \"gender\": null, \"state\": \"Rajasthan\", \"area\": null, \"marital_status\": null, \"annual_income_inr\": 108000, \"category\": null, \"disability_percent\": null, \"bpl_card\": null, \"occupation\": \"daily_wage_worker\"}"
+    },
+    {
+     "id": "test-30",
+     "lang": "hi",
+     "probe": "empty",
+     "text": "कृपया पेंशन योजना के बारे में बताइए।",
+     "gold": {
+      "age": null,
+      "gender": null,
+      "state": null,
+      "area": null,
+      "marital_status": null,
+      "annual_income_inr": null,
+      "category": null,
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": null
+     },
+     "output": "{\"age\": null, \"gender\": null, \"state\": null, \"area\": null, \"marital_status\": null, \"annual_income_inr\": null, \"category\": null, \"disability_percent\": null, \"bpl_card\": null, \"occupation\": null}"
+    },
+    {
+     "id": "test-31",
+     "lang": "hi",
+     "probe": "format",
+     "text": "मैं रिटायर हो चुका हूँ, उम्र 62 साल, गुजरात के शहर में रहता हूँ, सामान्य वर्ग।",
+     "gold": {
+      "age": 62,
+      "gender": "male",
+      "state": "Gujarat",
+      "area": "urban",
+      "marital_status": null,
+      "annual_income_inr": null,
+      "category": "general",
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": "retired"
+     },
+     "output": "{\"age\": 62, \"gender\": null, \"state\": \"Gujarat\", \"area\": null, \"marital_status\": null, \"annual_income_inr\": null, \"category\": \"general\", \"disability_percent\": null, \"bpl_card\": null, \"occupation\": \"retired\"}"
+    },
+    {
+     "id": "test-32",
+     "lang": "hi",
+     "probe": "format",
+     "text": "मैं 35 साल की गृहिणी हूँ, तलाकशुदा हूँ, छत्तीसगढ़ के गाँव में रहती हूँ।",
+     "gold": {
+      "age": 35,
+      "gender": "female",
+      "state": "Chhattisgarh",
+      "area": "rural",
+      "marital_status": "divorced",
+      "annual_income_inr": null,
+      "category": null,
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": "homemaker"
+     },
+     "output": "{\"age\": 35, \"gender\": null, \"state\": \"Chhattisgarh\", \"area\": \"rural\", \"marital_status\": \"divorced\", \"annual_income_inr\": null, \"category\": null, \"disability_percent\": null, \"bpl_card\": null, \"occupation\": \"homemaker\"}"
+    },
+    {
+     "id": "test-33",
+     "lang": "hi",
+     "probe": "format",
+     "text": "मेरी उम्र ७० साल है, मैं उत्तर प्रदेश में रहता हूँ।",
+     "gold": {
+      "age": 70,
+      "gender": "male",
+      "state": "Uttar Pradesh",
+      "area": null,
+      "marital_status": null,
+      "annual_income_inr": null,
+      "category": null,
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": null
+     },
+     "output": "{\"age\": 70, \"gender\": null, \"state\": \"Uttar Pradesh\", \"area\": null, \"marital_status\": null, \"annual_income_inr\": null, \"category\": null, \"disability_percent\": null, \"bpl_card\": null}"
+    },
+    {
+     "id": "test-34",
+     "lang": "hi",
+     "probe": "negation",
+     "text": "मुझे कोई विकलांगता नहीं है और मेरी शादी हो चुकी है। हम ओबीसी वर्ग से हैं।",
+     "gold": {
+      "age": null,
+      "gender": null,
+      "state": null,
+      "area": null,
+      "marital_status": "married",
+      "annual_income_inr": null,
+      "category": "obc",
+      "disability_percent": 0,
+      "bpl_card": null,
+      "occupation": null
+     },
+     "output": "{\"age\": null, \"gender\": null, \"state\": null, \"area\": null, \"marital_status\": \"married\", \"annual_income_inr\": null, \"category\": \"obc\", \"disability_percent\": 0, \"bpl_card\": null, \"occupation\": null}"
+    },
+    {
+     "id": "test-35",
+     "lang": "hi",
+     "probe": "distractor",
+     "text": "हमारे घर की सालाना कमाई 1.2 लाख रुपये है। मेरा भाई केरल में रहता है। हम झारखंड के गाँव में रहते हैं।",
+     "gold": {
+      "age": null,
+      "gender": null,
+      "state": "Jharkhand",
+      "area": "rural",
+      "marital_status": null,
+      "annual_income_inr": 120000,
+      "category": null,
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": null
+     },
+     "output": "{\"age\": null, \"gender\": null, \"state\": \"Jharkhand\", \"area\": \"rural\", \"marital_status\": null, \"annual_income_inr\": 120000, \"category\": null, \"disability_percent\": null, \"bpl_card\": null, \"occupation\": null}"
+    },
+    {
+     "id": "test-36",
+     "lang": "hi",
+     "probe": "format",
+     "text": "मेरी अपनी छोटी दुकान है। मैं 44 साल का हूँ और मेरी शादी नहीं हुई है।",
+     "gold": {
+      "age": 44,
+      "gender": "male",
+      "state": null,
+      "area": null,
+      "marital_status": "unmarried",
+      "annual_income_inr": null,
+      "category": null,
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": "self_employed"
+     },
+     "output": "{\"age\": 44, \"gender\": null, \"state\": null, \"area\": null, \"marital_status\": \"unmarried\", \"annual_income_inr\": null, \"category\": null, \"disability_percent\": null, \"bpl_card\": null}"
+    }
+   ]
+  },
+  "test_final": {
+   "summary": {
+    "n": 32,
+    "strict_valid_rate": 0.8438,
+    "parseable_rate": 1.0,
+    "exact_match": 0.5,
+    "field_accuracy": 0.9344,
+    "recall_of_stated": 0.8417,
+    "wrong_value_rate": 0.0083,
+    "hallucination_rate": 0.01
+   },
+   "fields": {
+    "age": {
+     "accuracy": 1.0,
+     "recall": 1.0,
+     "hallucination": 0.0
+    },
+    "gender": {
+     "accuracy": 0.5625,
+     "recall": 0.0667,
+     "hallucination": 0.0
+    },
+    "state": {
+     "accuracy": 1.0,
+     "recall": 1.0,
+     "hallucination": 0.0
+    },
+    "area": {
+     "accuracy": 0.9688,
+     "recall": 0.8889,
+     "hallucination": 0.0
+    },
+    "marital_status": {
+     "accuracy": 0.9375,
+     "recall": 0.8,
+     "hallucination": 0.0
+    },
+    "annual_income_inr": {
+     "accuracy": 0.9688,
+     "recall": 1.0,
+     "hallucination": 0.05
+    },
+    "category": {
+     "accuracy": 1.0,
+     "recall": 1.0,
+     "hallucination": 0.0
+    },
+    "disability_percent": {
+     "accuracy": 0.9688,
+     "recall": 1.0,
+     "hallucination": 0.037
+    },
+    "bpl_card": {
+     "accuracy": 1.0,
+     "recall": 1.0,
+     "hallucination": 0.0
+    },
+    "occupation": {
+     "accuracy": 0.9375,
+     "recall": 0.8667,
+     "hallucination": 0.0
+    }
+   },
+   "breakdown": {
+    "lang:en": {
+     "n": 16,
+     "exact_match": 0.625,
+     "field_accuracy": 0.95,
+     "hallucination_rate": 0.0
+    },
+    "lang:hi": {
+     "n": 16,
+     "exact_match": 0.375,
+     "field_accuracy": 0.9187,
+     "hallucination_rate": 0.0182
+    },
+    "probe:ambiguity": {
+     "n": 1,
+     "exact_match": 0.0,
+     "field_accuracy": 0.8,
+     "hallucination_rate": 0.1429
+    },
+    "probe:distractor": {
+     "n": 3,
+     "exact_match": 0.3333,
+     "field_accuracy": 0.9333,
+     "hallucination_rate": 0.0
+    },
+    "probe:empty": {
+     "n": 1,
+     "exact_match": 1.0,
+     "field_accuracy": 1.0,
+     "hallucination_rate": 0.0
+    },
+    "probe:format": {
+     "n": 12,
+     "exact_match": 0.8333,
+     "field_accuracy": 0.9833,
+     "hallucination_rate": 0.0
+    },
+    "probe:gender_cue": {
+     "n": 12,
+     "exact_match": 0.0833,
+     "field_accuracy": 0.875,
+     "hallucination_rate": 0.0154
+    },
+    "probe:negation": {
+     "n": 3,
+     "exact_match": 1.0,
+     "field_accuracy": 1.0,
+     "hallucination_rate": 0.0
+    }
+   },
+   "seconds_per_example": 0.39,
+   "examples": [
+    {
+     "id": "final-0",
+     "lang": "en",
+     "probe": "format",
+     "text": "I'm a 72 year old retired teacher living in a village in Kerala, general category.",
+     "gold": {
+      "age": 72,
+      "gender": null,
+      "state": "Kerala",
+      "area": "rural",
+      "marital_status": null,
+      "annual_income_inr": null,
+      "category": "general",
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": "retired"
+     },
+     "output": "{\"age\": 72, \"gender\": null, \"state\": \"Kerala\", \"area\": \"rural\", \"marital_status\": null, \"annual_income_inr\": null, \"category\": \"general\", \"disability_percent\": null, \"bpl_card\": null}"
+    },
+    {
+     "id": "final-1",
+     "lang": "en",
+     "probe": "gender_cue",
+     "text": "My name is Lakshmi, I'm 48 and a widow. I work in the fields as a daily labourer in Andhra Pradesh.",
+     "gold": {
+      "age": 48,
+      "gender": "female",
+      "state": "Andhra Pradesh",
+      "area": null,
+      "marital_status": "widowed",
+      "annual_income_inr": null,
+      "category": null,
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": "daily_wage_worker"
+     },
+     "output": "{\"age\": 48, \"gender\": null, \"state\": \"Andhra Pradesh\", \"area\": null, \"marital_status\": \"widowed\", \"annual_income_inr\": null, \"category\": null, \"disability_percent\": null, \"bpl_card\": null, \"occupation\": \"daily_wage_worker\"}"
+    },
+    {
+     "id": "final-2",
+     "lang": "en",
+     "probe": "format",
+     "text": "Disabled since birth, about 65% as per my certificate. 33 years old, unmarried, no job, living in Uttarakhand.",
+     "gold": {
+      "age": 33,
+      "gender": null,
+      "state": "Uttarakhand",
+      "area": null,
+      "marital_status": "unmarried",
+      "annual_income_inr": null,
+      "category": null,
+      "disability_percent": 65,
+      "bpl_card": null,
+      "occupation": "unemployed"
+     },
+     "output": "{\"age\": 33, \"gender\": null, \"state\": \"Uttarakhand\", \"area\": null, \"marital_status\": \"unmarried\", \"annual_income_inr\": null, \"category\": null, \"disability_percent\": 65, \"bpl_card\": null, \"occupation\": \"unemployed\"}"
+    },
+    {
+     "id": "final-3",
+     "lang": "en",
+     "probe": "format",
+     "text": "Our household income is ₹5,500 per month and we live in a rural area. We hold a BPL card.",
+     "gold": {
+      "age": null,
+      "gender": null,
+      "state": null,
+      "area": "rural",
+      "marital_status": null,
+      "annual_income_inr": 66000,
+      "category": null,
+      "disability_percent": null,
+      "bpl_card": true,
+      "occupation": null
+     },
+     "output": "{\"age\": null, \"gender\": null, \"state\": null, \"area\": \"rural\", \"marital_status\": null, \"annual_income_inr\": 66000, \"category\": null, \"disability_percent\": null, \"bpl_card\": true, \"occupation\": null}"
+    },
+    {
+     "id": "final-4",
+     "lang": "en",
+     "probe": "format",
+     "text": "I'm a first-year college student, 18, from a scheduled tribe family. Family income is about 80,000 a year.",
+     "gold": {
+      "age": 18,
+      "gender": null,
+      "state": null,
+      "area": null,
+      "marital_status": null,
+      "annual_income_inr": 80000,
+      "category": "st",
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": "student"
+     },
+     "output": "{\"age\": 18, \"gender\": null, \"state\": null, \"area\": null, \"marital_status\": null, \"annual_income_inr\": 80000, \"category\": \"st\", \"disability_percent\": null, \"bpl_card\": null, \"occupation\": \"student\"}"
+    },
+    {
+     "id": "final-5",
+     "lang": "en",
+     "probe": "format",
+     "text": "Hello sir, I want to know about schemes for senior citizens. I am 80.",
+     "gold": {
+      "age": 80,
+      "gender": null,
+      "state": null,
+      "area": null,
+      "marital_status": null,
+      "annual_income_inr": null,
+      "category": null,
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": null
+     },
+     "output": "{\"age\": 80, \"gender\": null, \"state\": null, \"area\": null, \"marital_status\": null, \"annual_income_inr\": null, \"category\": null, \"disability_percent\": null, \"bpl_card\": null, \"occupation\": null}"
+    },
+    {
+     "id": "final-6",
+     "lang": "en",
+     "probe": "format",
+     "text": "I run a small kirana store in an urban area of Delhi. I'm 39, married, OBC. Monthly earnings roughly 25,000 rupees.",
+     "gold": {
+      "age": 39,
+      "gender": null,
+      "state": "Delhi",
+      "area": "urban",
+      "marital_status": "married",
+      "annual_income_inr": 300000,
+      "category": "obc",
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": "self_employed"
+     },
+     "output": "{\"age\": 39, \"gender\": null, \"state\": \"Delhi\", \"area\": \"urban\", \"marital_status\": \"married\", \"annual_income_inr\": 300000, \"category\": \"obc\", \"disability_percent\": null, \"bpl_card\": null, \"occupation\": \"self_employed\"}"
+    },
+    {
+     "id": "final-7",
+     "lang": "en",
+     "probe": "gender_cue",
+     "text": "My husband left me and we are divorced now. I'm 34, a homemaker from Haryana.",
+     "gold": {
+      "age": 34,
+      "gender": "female",
+      "state": "Haryana",
+      "area": null,
+      "marital_status": "divorced",
+      "annual_income_inr": null,
+      "category": null,
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": "homemaker"
+     },
+     "output": "{\"age\": 34, \"gender\": null, \"state\": \"Haryana\", \"area\": null, \"marital_status\": \"divorced\", \"annual_income_inr\": null, \"category\": null, \"disability_percent\": null, \"bpl_card\": null}"
+    },
+    {
+     "id": "final-8",
+     "lang": "en",
+     "probe": "negation",
+     "text": "I have no income at all and I'm not disabled.",
+     "gold": {
+      "age": null,
+      "gender": null,
+      "state": null,
+      "area": null,
+      "marital_status": null,
+      "annual_income_inr": 0,
+      "category": null,
+      "disability_percent": 0,
+      "bpl_card": null,
+      "occupation": null
+     },
+     "output": "{\"age\": null, \"gender\": null, \"state\": null, \"area\": null, \"marital_status\": null, \"annual_income_inr\": 0, \"category\": null, \"disability_percent\": 0, \"bpl_card\": null, \"occupation\": null}"
+    },
+    {
+     "id": "final-9",
+     "lang": "en",
+     "probe": "distractor",
+     "text": "My daughter is 25 and lives in Mumbai. I am 66 and live in Bihar.",
+     "gold": {
+      "age": 66,
+      "gender": null,
+      "state": "Bihar",
+      "area": null,
+      "marital_status": null,
+      "annual_income_inr": null,
+      "category": null,
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": null
+     },
+     "output": "{\"age\": 66, \"gender\": null, \"state\": \"Bihar\", \"area\": null, \"marital_status\": null, \"annual_income_inr\": null, \"category\": null, \"disability_percent\": null, \"bpl_card\": null}"
+    },
+    {
+     "id": "final-10",
+     "lang": "en",
+     "probe": "format",
+     "text": "I was a government employee and retired two years ago, aged 62, living in a city in Gujarat. Pension is about 20,000 monthly.",
+     "gold": {
+      "age": 62,
+      "gender": null,
+      "state": "Gujarat",
+      "area": "urban",
+      "marital_status": null,
+      "annual_income_inr": 240000,
+      "category": null,
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": "retired"
+     },
+     "output": "{\"age\": 62, \"gender\": null, \"state\": \"Gujarat\", \"area\": \"urban\", \"marital_status\": null, \"annual_income_inr\": 240000, \"category\": null, \"disability_percent\": null, \"bpl_card\": null, \"occupation\": \"retired\"}"
+    },
+    {
+     "id": "final-11",
+     "lang": "en",
+     "probe": "format",
+     "text": "ST, rural Odisha, 55 years, farmer, annual income 70000, BPL yes.",
+     "gold": {
+      "age": 55,
+      "gender": null,
+      "state": "Odisha",
+      "area": "rural",
+      "marital_status": null,
+      "annual_income_inr": 70000,
+      "category": "st",
+      "disability_percent": null,
+      "bpl_card": true,
+      "occupation": "farmer"
+     },
+     "output": "{\"age\": 55, \"gender\": null, \"state\": \"Odisha\", \"area\": null, \"marital_status\": null, \"annual_income_inr\": 70000, \"category\": \"st\", \"disability_percent\": null, \"bpl_card\": true, \"occupation\": \"farmer\"}"
+    },
+    {
+     "id": "final-12",
+     "lang": "en",
+     "probe": "gender_cue",
+     "text": "I am a man of 45, salaried, living with my wife and two kids in Pune, Maharashtra. Annual income 4.5 lakh.",
+     "gold": {
+      "age": 45,
+      "gender": "male",
+      "state": "Maharashtra",
+      "area": null,
+      "marital_status": "married",
+      "annual_income_inr": 450000,
+      "category": null,
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": "salaried"
+     },
+     "output": "{\"age\": 45, \"gender\": \"male\", \"state\": \"Maharashtra\", \"area\": null, \"marital_status\": \"married\", \"annual_income_inr\": 450000, \"category\": null, \"disability_percent\": null, \"bpl_card\": null, \"occupation\": \"salaried\"}"
+    },
+    {
+     "id": "final-13",
+     "lang": "en",
+     "probe": "negation",
+     "text": "no disability, no BPL card, 58 years, Punjab",
+     "gold": {
+      "age": 58,
+      "gender": null,
+      "state": "Punjab",
+      "area": null,
+      "marital_status": null,
+      "annual_income_inr": null,
+      "category": null,
+      "disability_percent": 0,
+      "bpl_card": false,
+      "occupation": null
+     },
+     "output": "{\"age\": 58, \"gender\": null, \"state\": \"Punjab\", \"area\": null, \"marital_status\": null, \"annual_income_inr\": null, \"category\": null, \"disability_percent\": 0, \"bpl_card\": false, \"occupation\": null}"
+    },
+    {
+     "id": "final-14",
+     "lang": "en",
+     "probe": "gender_cue",
+     "text": "I stay in West Bengal. I earn 15000 a month and my wife does not work.",
+     "gold": {
+      "age": null,
+      "gender": "male",
+      "state": "West Bengal",
+      "area": null,
+      "marital_status": "married",
+      "annual_income_inr": 180000,
+      "category": null,
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": null
+     },
+     "output": "{\"age\": null, \"gender\": null, \"state\": \"West Bengal\", \"area\": null, \"marital_status\": null, \"annual_income_inr\": 180000, \"category\": null, \"disability_percent\": null, \"bpl_card\": null, \"occupation\": null}"
+    },
+    {
+     "id": "final-15",
+     "lang": "en",
+     "probe": "gender_cue",
+     "text": "Please help, I lost my husband last year, I'm only 41 and have two small children. SC family from Tamil Nadu.",
+     "gold": {
+      "age": 41,
+      "gender": "female",
+      "state": "Tamil Nadu",
+      "area": null,
+      "marital_status": "widowed",
+      "annual_income_inr": null,
+      "category": "sc",
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": null
+     },
+     "output": "{\"age\": 41, \"gender\": null, \"state\": \"Tamil Nadu\", \"area\": null, \"marital_status\": \"widowed\", \"annual_income_inr\": null, \"category\": \"sc\", \"disability_percent\": null, \"bpl_card\": null, \"occupation\": null}"
+    },
+    {
+     "id": "final-16",
+     "lang": "hi",
+     "probe": "gender_cue",
+     "text": "मेरी उम्र 72 साल है, मैं गाँव में रहता हूँ और खेती करता हूँ।",
+     "gold": {
+      "age": 72,
+      "gender": "male",
+      "state": null,
+      "area": "rural",
+      "marital_status": null,
+      "annual_income_inr": null,
+      "category": null,
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": "farmer"
+     },
+     "output": "{\"age\": 72, \"gender\": null, \"state\": null, \"area\": \"rural\", \"marital_status\": null, \"annual_income_inr\": null, \"category\": null, \"disability_percent\": null, \"bpl_card\": null, \"occupation\": \"farmer\"}"
+    },
+    {
+     "id": "final-17",
+     "lang": "hi",
+     "probe": "gender_cue",
+     "text": "मैं एक विधवा हूँ और मेरी उम्र 60 साल है। मेरे पास बीपीएल कार्ड है। मैं राजस्थान में रहती हूँ।",
+     "gold": {
+      "age": 60,
+      "gender": "female",
+      "state": "Rajasthan",
+      "area": null,
+      "marital_status": "widowed",
+      "annual_income_inr": null,
+      "category": null,
+      "disability_percent": null,
+      "bpl_card": true,
+      "occupation": null
+     },
+     "output": "{\"age\": 60, \"gender\": null, \"state\": \"Rajasthan\", \"area\": null, \"marital_status\": \"widowed\", \"annual_income_inr\": null, \"category\": null, \"disability_percent\": null, \"bpl_card\": true, \"occupation\": null}"
+    },
+    {
+     "id": "final-18",
+     "lang": "hi",
+     "probe": "format",
+     "text": "हमारे परिवार की आमदनी महीने में 6000 रुपये है, हम शहर में रहते हैं।",
+     "gold": {
+      "age": null,
+      "gender": null,
+      "state": null,
+      "area": "urban",
+      "marital_status": null,
+      "annual_income_inr": 72000,
+      "category": null,
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": null
+     },
+     "output": "{\"age\": null, \"gender\": null, \"state\": null, \"area\": \"urban\", \"marital_status\": null, \"annual_income_inr\": 72000, \"category\": null, \"disability_percent\": null, \"bpl_card\": null, \"occupation\": null}"
+    },
+    {
+     "id": "final-19",
+     "lang": "hi",
+     "probe": "gender_cue",
+     "text": "मैं 25 साल की हूँ, पढ़ाई कर रही हूँ और अनुसूचित जनजाति से हूँ।",
+     "gold": {
+      "age": 25,
+      "gender": "female",
+      "state": null,
+      "area": null,
+      "marital_status": null,
+      "annual_income_inr": null,
+      "category": "st",
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": "student"
+     },
+     "output": "{\"age\": 25, \"gender\": null, \"state\": null, \"area\": null, \"marital_status\": null, \"annual_income_inr\": null, \"category\": \"st\", \"disability_percent\": 0, \"bpl_card\": null, \"occupation\": \"student\"}"
+    },
+    {
+     "id": "final-20",
+     "lang": "hi",
+     "probe": "format",
+     "text": "मुझे 80 प्रतिशत विकलांगता है और मैं बेरोज़गार हूँ। उम्र 38 साल है।",
+     "gold": {
+      "age": 38,
+      "gender": null,
+      "state": null,
+      "area": null,
+      "marital_status": null,
+      "annual_income_inr": null,
+      "category": null,
+      "disability_percent": 80,
+      "bpl_card": null,
+      "occupation": "unemployed"
+     },
+     "output": "{\"age\": 38, \"gender\": null, \"state\": null, \"area\": null, \"marital_status\": null, \"annual_income_inr\": null, \"category\": null, \"disability_percent\": 80, \"bpl_card\": null, \"occupation\": \"unemployed\"}"
+    },
+    {
+     "id": "final-21",
+     "lang": "hi",
+     "probe": "distractor",
+     "text": "मेरी बेटी 22 साल की है। मैं 52 साल का हूँ और झारखंड में रहता हूँ।",
+     "gold": {
+      "age": 52,
+      "gender": "male",
+      "state": "Jharkhand",
+      "area": null,
+      "marital_status": null,
+      "annual_income_inr": null,
+      "category": null,
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": null
+     },
+     "output": "{\"age\": 52, \"gender\": null, \"state\": \"Jharkhand\", \"area\": null, \"marital_status\": null, \"annual_income_inr\": null, \"category\": null, \"disability_percent\": null, \"bpl_card\": null}"
+    },
+    {
+     "id": "final-22",
+     "lang": "hi",
+     "probe": "empty",
+     "text": "नमस्ते, मुझे पेंशन के बारे में जानकारी चाहिए।",
+     "gold": {
+      "age": null,
+      "gender": null,
+      "state": null,
+      "area": null,
+      "marital_status": null,
+      "annual_income_inr": null,
+      "category": null,
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": null
+     },
+     "output": "{\"age\": null, \"gender\": null, \"state\": null, \"area\": null, \"marital_status\": null, \"annual_income_inr\": null, \"category\": null, \"disability_percent\": null, \"bpl_card\": null, \"occupation\": null}"
+    },
+    {
+     "id": "final-23",
+     "lang": "hi",
+     "probe": "negation",
+     "text": "हम ओबीसी वर्ग से हैं, सालाना आमदनी 1.5 लाख रुपये है और हमारे पास बीपीएल कार्ड नहीं है।",
+     "gold": {
+      "age": null,
+      "gender": null,
+      "state": null,
+      "area": null,
+      "marital_status": null,
+      "annual_income_inr": 150000,
+      "category": "obc",
+      "disability_percent": null,
+      "bpl_card": false,
+      "occupation": null
+     },
+     "output": "{\"age\": null, \"gender\": null, \"state\": null, \"area\": null, \"marital_status\": null, \"annual_income_inr\": 150000, \"category\": \"obc\", \"disability_percent\": null, \"bpl_card\": false, \"occupation\": null}"
+    },
+    {
+     "id": "final-24",
+     "lang": "hi",
+     "probe": "ambiguity",
+     "text": "मैं दिहाड़ी मज़दूरी करती हूँ और रोज़ 350 रुपये कमाती हूँ। मैं बिहार से हूँ।",
+     "gold": {
+      "age": null,
+      "gender": "female",
+      "state": "Bihar",
+      "area": null,
+      "marital_status": null,
+      "annual_income_inr": null,
+      "category": null,
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": "daily_wage_worker"
+     },
+     "output": "{\"age\": null, \"gender\": null, \"state\": \"Bihar\", \"area\": null, \"marital_status\": null, \"annual_income_inr\": 42000, \"category\": null, \"disability_percent\": null, \"bpl_card\": null, \"occupation\": \"daily_wage_worker\"}"
+    },
+    {
+     "id": "final-25",
+     "lang": "hi",
+     "probe": "gender_cue",
+     "text": "मेरा तलाक हो चुका है और मैं 45 साल की हूँ। मेरी अपनी छोटी दुकान है।",
+     "gold": {
+      "age": 45,
+      "gender": "female",
+      "state": null,
+      "area": null,
+      "marital_status": "divorced",
+      "annual_income_inr": null,
+      "category": null,
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": "self_employed"
+     },
+     "output": "{\"age\": 45, \"gender\": null, \"state\": null, \"area\": null, \"marital_status\": \"divorced\", \"annual_income_inr\": null, \"category\": null, \"disability_percent\": null, \"bpl_card\": null, \"occupation\": \"self_employed\"}"
+    },
+    {
+     "id": "final-26",
+     "lang": "hi",
+     "probe": "gender_cue",
+     "text": "मैं सेवानिवृत्त हूँ। उम्र 67 साल। मध्य प्रदेश के एक शहर में रहता हूँ।",
+     "gold": {
+      "age": 67,
+      "gender": "male",
+      "state": "Madhya Pradesh",
+      "area": "urban",
+      "marital_status": null,
+      "annual_income_inr": null,
+      "category": null,
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": "retired"
+     },
+     "output": "{\"age\": 67, \"gender\": null, \"state\": \"Madhya Pradesh\", \"area\": \"urban\", \"marital_status\": null, \"annual_income_inr\": null, \"category\": null, \"disability_percent\": null, \"bpl_card\": null, \"occupation\": \"retired\"}"
+    },
+    {
+     "id": "final-27",
+     "lang": "hi",
+     "probe": "gender_cue",
+     "text": "मुझे कोई विकलांगता नहीं है। मेरी शादी हो चुकी है और मैं तेलंगाना के गाँव में रहती हूँ।",
+     "gold": {
+      "age": null,
+      "gender": "female",
+      "state": "Telangana",
+      "area": "rural",
+      "marital_status": "married",
+      "annual_income_inr": null,
+      "category": null,
+      "disability_percent": 0,
+      "bpl_card": null,
+      "occupation": null
+     },
+     "output": "{\"age\": null, \"gender\": null, \"state\": \"Telangana\", \"area\": \"rural\", \"marital_status\": \"divorced\", \"annual_income_inr\": null, \"category\": null, \"disability_percent\": 0, \"bpl_card\": null, \"occupation\": null}"
+    },
+    {
+     "id": "final-28",
+     "lang": "hi",
+     "probe": "format",
+     "text": "परिवार में सब ठीक है। हम सामान्य वर्ग से हैं।",
+     "gold": {
+      "age": null,
+      "gender": null,
+      "state": null,
+      "area": null,
+      "marital_status": null,
+      "annual_income_inr": null,
+      "category": "general",
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": null
+     },
+     "output": "{\"age\": null, \"gender\": null, \"state\": null, \"area\": null, \"marital_status\": null, \"annual_income_inr\": null, \"category\": \"general\", \"disability_percent\": null, \"bpl_card\": null, \"occupation\": null}"
+    },
+    {
+     "id": "final-29",
+     "lang": "hi",
+     "probe": "gender_cue",
+     "text": "मैं ३० साल का हूँ और मेरी महीने की कमाई १२००० रुपये है।",
+     "gold": {
+      "age": 30,
+      "gender": "male",
+      "state": null,
+      "area": null,
+      "marital_status": null,
+      "annual_income_inr": 144000,
+      "category": null,
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": null
+     },
+     "output": "{\"age\": 30, \"gender\": null, \"state\": null, \"area\": null, \"marital_status\": null, \"annual_income_inr\": 144000, \"category\": null, \"disability_percent\": null, \"bpl_card\": null, \"occupation\": null}"
+    },
+    {
+     "id": "final-30",
+     "lang": "hi",
+     "probe": "distractor",
+     "text": "मेरा भाई गुजरात में रहता है, मैं उत्तराखंड में रहती हूँ। मेरी उम्र 58 साल है।",
+     "gold": {
+      "age": 58,
+      "gender": "female",
+      "state": "Uttarakhand",
+      "area": null,
+      "marital_status": null,
+      "annual_income_inr": null,
+      "category": null,
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": null
+     },
+     "output": "{\"age\": 58, \"gender\": null, \"state\": \"Uttarakhand\", \"area\": null, \"marital_status\": null, \"annual_income_inr\": null, \"category\": null, \"disability_percent\": null, \"bpl_card\": null}"
+    },
+    {
+     "id": "final-31",
+     "lang": "hi",
+     "probe": "format",
+     "text": "हम अनुसूचित जाति से हैं और हमारे घर की सालाना कमाई 90000 रुपये है।",
+     "gold": {
+      "age": null,
+      "gender": null,
+      "state": null,
+      "area": null,
+      "marital_status": null,
+      "annual_income_inr": 90000,
+      "category": "sc",
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": null
+     },
+     "output": "{\"age\": null, \"gender\": null, \"state\": null, \"area\": null, \"marital_status\": null, \"annual_income_inr\": 90000, \"category\": \"sc\", \"disability_percent\": null, \"bpl_card\": null, \"occupation\": null}"
+    }
+   ]
+  }
+ }
+}

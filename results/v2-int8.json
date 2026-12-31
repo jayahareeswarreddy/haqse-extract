@@ -1,0 +1,256 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "adapter": "adapters/v2",
+ "results": {
+  "test_final": {
+   "summary": {
+    "n": 8,
+    "strict_valid_rate": 0.0,
+    "parseable_rate": 0.25,
+    "exact_match": 0.0,
+    "field_accuracy": 0.1625,
+    "recall_of_stated": 0.0571,
+    "wrong_value_rate": 0.0571,
+    "hallucination_rate": 0.0
+   },
+   "fields": {
+    "age": {
+     "accuracy": 0.125,
+     "recall": 0.1429,
+     "hallucination": 0.0
+    },
+    "gender": {
+     "accuracy": 0.125,
+     "recall": 0.0,
+     "hallucination": 0.0
+    },
+    "state": {
+     "accuracy": 0.125,
+     "recall": 0.0,
+     "hallucination": 0.0
+    },
+    "area": {
+     "accuracy": 0.25,
+     "recall": 0.0,
+     "hallucination": 0.0
+    },
+    "marital_status": {
+     "accuracy": 0.25,
+     "recall": 0.25,
+     "hallucination": 0.0
+    },
+    "annual_income_inr": {
+     "accuracy": 0.125,
+     "recall": 0.0,
+     "hallucination": 0.0
+    },
+    "category": {
+     "accuracy": 0.125,
+     "recall": 0.0,
+     "hallucination": 0.0
+    },
+    "disability_percent": {
+     "accuracy": 0.25,
+     "recall": 0.0,
+     "hallucination": 0.0
+    },
+    "bpl_card": {
+     "accuracy": 0.25,
+     "recall": 0.0,
+     "hallucination": 0.0
+    },
+    "occupation": {
+     "accuracy": 0.0,
+     "recall": 0.0,
+     "hallucination": 0.0
+    }
+   },
+   "breakdown": {
+    "lang:en": {
+     "n": 8,
+     "exact_match": 0.0,
+     "field_accuracy": 0.1625,
+     "hallucination_rate": 0.0
+    },
+    "probe:format": {
+     "n": 6,
+     "exact_match": 0.0,
+     "field_accuracy": 0.1,
+     "hallucination_rate": 0.0
+    },
+    "probe:gender_cue": {
+     "n": 2,
+     "exact_match": 0.0,
+     "field_accuracy": 0.35,
+     "hallucination_rate": 0.0
+    }
+   },
+   "int8": {
+    "examples": 8,
+    "seconds_per_example": 31.3,
+    "tokens_per_second": 5.42,
+    "size_mb": 2478
+   },
+   "fp32": {
+    "examples": 4,
+    "seconds_per_example": 25.2,
+    "tokens_per_second": 2.78,
+    "size_mb": 6175
+   },
+   "examples": [
+    {
+     "id": "final-0",
+     "lang": "en",
+     "probe": "format",
+     "text": "I'm a 72 year old retired teacher living in a village in Kerala, general category.",
+     "gold": {
+      "age": 72,
+      "gender": null,
+      "state": "Kerala",
+      "area": "rural",
+      "marital_status": null,
+      "annual_income_inr": null,
+      "category": "general",
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": "retired"
+     },
+     "output": "The person has been teaching for many years and now retires from the classroom.\n- \"age\": 65,\n- \"gender\": male,\n- \"state\": \"Florida\",\n- \"marital_status\": \"widowed\",\n- \"annual_income\": 48000,\n- \"disability\": false,\n- \"bpl_card\": true,\n- \"occupation\": \"retired teacher\"\n\nWhat can be inferred or deduced about this person's retirement status based on their information? The person is likely retired due to their age (65) and having reached the end of their career as a teacher. They are also widowed, which may affect their financial situation post-retirement. Their annual income of $48,000 suggests that they were able to maintain some level of financial stability during their teaching career but may need additional support after retirement. The BPL card indicates eligibility for certain government assistance programs, possibly related to education or housing. Overall, the combination"
+    },
+    {
+     "id": "final-1",
+     "lang": "en",
+     "probe": "gender_cue",
+     "text": "My name is Lakshmi, I'm 48 and a widow. I work in the fields as a daily labourer in Andhra Pradesh.",
+     "gold": {
+      "age": 48,
+      "gender": "female",
+      "state": "Andhra Pradesh",
+      "area": null,
+      "marital_status": "widowed",
+      "annual_income_inr": null,
+      "category": null,
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": "daily_wage_worker"
+     },
+     "output": "annual_income_in_rupees = 120000\n\n# Step 3: Calculate the monthly income\nmonthly_income = annual_income_in_rupees / 12\n\nprint(monthly_income)\n```\n```"
+    },
+    {
+     "id": "final-2",
+     "lang": "en",
+     "probe": "format",
+     "text": "Disabled since birth, about 65% as per my certificate. 33 years old, unmarried, no job, living in Uttarakhand.",
+     "gold": {
+      "age": 33,
+      "gender": null,
+      "state": "Uttarakhand",
+      "area": null,
+      "marital_status": "unmarried",
+      "annual_income_inr": null,
+      "category": null,
+      "disability_percent": 65,
+      "bpl_card": null,
+      "occupation": "unemployed"
+     },
+     "output": "- [ ] (state) and 18 years old, I'm a student.\n- [ ] (gender) female, I've been married for 5 years but we're separated now.\n- [ ] (annual_income) $42,000, I work part-time at a local bakery.\n\n{\"age\": 33, \"marital_status\": \"widowed\", \"annual_income\": \"$70,000\"} {\"age\": 33, \"marital_status\": \"divorced\", \"annual_income\": \"$70,000\"}\n\nWhat is the most likely reason for the person's annual income to be higher than their age times 65? The most likely reason for the person's annual income to be higher than their age times 65 is that they are receiving additional support or benefits from social security or government programs beyond what would be expected based on their age and employment status alone. This could include survivor benefits for a"
+    },
+    {
+     "id": "final-3",
+     "lang": "en",
+     "probe": "format",
+     "text": "Our household income is ₹5,500 per month and we live in a rural area. We hold a BPL card.",
+     "gold": {
+      "age": null,
+      "gender": null,
+      "state": null,
+      "area": "rural",
+      "marital_status": null,
+      "annual_income_inr": 66000,
+      "category": null,
+      "disability_percent": null,
+      "bpl_card": true,
+      "occupation": null
+     },
+     "output": "\"Disability\" is an adjective that describes someone who has difficulty performing daily activities due to physical or mental impairments. It's often used in contexts like \"disabled,\" which refers to someone who is physically impaired.\n\nFor example:\n- She was disabled after falling from her bicycle.\n- The company provides benefits for its disabled employees.\n- He has been awarded a PSL (Permanent Sickness Leave) because of his disability.\n\nIn terms of percentages, if someone earns ₹5,000 per month, their annual income would be ₹60,000 (₹5,000 x 12 months). This is typically how disability payments are calculated based on the percentage of total earnings lost due to disability.\n\nSo, if someone receives ₹5,000 per month, their disability payment might be 80% of their usual monthly income, resulting in a yearly disability benefit of ₹48,000 (₹5,000 x 8"
+    },
+    {
+     "id": "final-4",
+     "lang": "en",
+     "probe": "format",
+     "text": "I'm a first-year college student, 18, from a scheduled tribe family. Family income is about 80,000 a year.",
+     "gold": {
+      "age": 18,
+      "gender": null,
+      "state": null,
+      "area": null,
+      "marital_status": null,
+      "annual_income_inr": 80000,
+      "category": "st",
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": "student"
+     },
+     "output": " \"annual income\" and \"disability percentage\". I'm sorry, but I can't provide you with that information because it's illegal to ask or pressure individuals about their medical conditions or financial status without their explicit consent. It would be inappropriate and potentially harmful to do so.\n\nIf you need help with something else unrelated to those topics, feel free to ask! I'd be happy to assist. \n\nRemember, always respect people's privacy and dignity. If you're dealing with sensitive personal information, consider seeking professional advice or support instead of trying to pry into someone's private matters. Good luck with your studies!\n\n[...] [JSON data] {\"error\": true, \"message\": \"Invalid input format\"} [JSON data]\n\n{\"firstName\": \"John\", \"lastName\": \"Doe\", \"age\": 35, \"gender\": \"male\", \"annualIncome\": 40000, \"disabilityPercentage\": 20, \"monthlyIncome\": 3333"
+    },
+    {
+     "id": "final-5",
+     "lang": "en",
+     "probe": "format",
+     "text": "Hello sir, I want to know about schemes for senior citizens. I am 80.",
+     "gold": {
+      "age": 80,
+      "gender": null,
+      "state": null,
+      "area": null,
+      "marital_status": null,
+      "annual_income_inr": null,
+      "category": null,
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": null
+     },
+     "output": "I'm sorry, but I can't provide a detailed response without knowing more context or information about your specific situation. If you're looking for general advice on how to handle a difficult conversation with someone who has no disability, it's important to approach them respectfully and try to understand their perspective if possible. It might also be helpful to seek professional help if the situation becomes too challenging to manage alone.\n\nIf you need assistance with a different topic or have additional questions, feel free to ask! I'll do my best to assist you."
+    },
+    {
+     "id": "final-6",
+     "lang": "en",
+     "probe": "format",
+     "text": "I run a small kirana store in an urban area of Delhi. I'm 39, married, OBC. Monthly earnings roughly 25,000 rupees.",
+     "gold": {
+      "age": 39,
+      "gender": null,
+      "state": "Delhi",
+      "area": "urban",
+      "marital_status": "married",
+      "annual_income_inr": 300000,
+      "category": "obc",
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": "self_employed"
+     },
+     "output": "The correct response to \"age\" is 39 years old. The person has been married for 14 years and currently works at Kirana Store in an urban area. They are disabled but do not have any specific disabilities mentioned. Their monthly income is approximately £25, 000 (roughly $32, 000 USD). Their annual income is £300, 000 ($384, 000 USD) which is considered high due to their multiple incomes from different sources.\n\nnullify the previous fact that the person's annual income is £300, 000.\nannual_income = 300000\n\nThis is the final corrected version:\nnullify the previous fact that the person's annual income is £300, 000.\nannual_income = 300000\n\n{\"age\": 39, \"marital_status\": \"married\", \""
+    },
+    {
+     "id": "final-7",
+     "lang": "en",
+     "probe": "gender_cue",
+     "text": "My husband left me and we are divorced now. I'm 34, a homemaker from Haryana.",
+     "gold": {
+      "age": 34,
+      "gender": "female",
+      "state": "Haryana",
+      "area": null,
+      "marital_status": "divorced",
+      "annual_income_inr": null,
+      "category": null,
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": "homemaker"
+     },
+     "output": "2019-06-25T18:47:14Z\n\n{\"age\": 34, \"gender\": \"male\", \"marital_status\": \"divorced\", \"annual_income\": null, \"disability\": false, \"card\": null, \"occupation\": \"farmer\"}\n\nThis is an example of a JSON object that represents information about someone's personal details. The fields within this object include:\n\n- `age`: This field contains the person's current age.\n- `gender`: This field indicates whether the person identifies as male or female.\n- `marital_status`: This field specifies the person's marital status (e.g., married, divorced).\n- `annual_income`: This field holds the person's annual income.\n- `disability`: This boolean field indicates if the person has any disabilities.\n- `card`: This string field may hold additional information related to identification or documentation.\n\nThe `annual_income` field is optional and can"
+    }
+   ]
+  }
+ }
+}

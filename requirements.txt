@@ -1,0 +1,8 @@
+# evaluation and training (torch: install the build for your machine)
+torch
+transformers
+peft
+datasets
+accelerate
+# training on a GPU only
+bitsandbytes
