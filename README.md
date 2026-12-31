@@ -29,6 +29,10 @@ multiplied by 12), category (general/OBC/SC/ST), disability percent (`0` means "
   (recorded results, not a live model: Hugging Face now charges for hosting Gradio apps)
 - **Live demo:** `python demo/app.py` runs the model on your own CPU (about 25 seconds per reply)
 
+![The results explorer: the correct answer, the untuned model and the fine-tuned model side by side for every test message](docs/explorer.png)
+
+*The [results explorer](https://huggingface.co/spaces/JayaHareeswarReddy/haqse-extract) shows all 69 hand-written test messages with every mistake marked. Pick any message to compare the untuned and fine-tuned model.*
+
 ## Results
 
 Scored on **32 hand-written messages** that no training example resembles and that I wrote *before* scoring the
