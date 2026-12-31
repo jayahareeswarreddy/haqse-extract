@@ -6,11 +6,15 @@ checker for Indian welfare and pension schemes: a wrong guess here could tell so
 they do not, so the number this project optimises is how often the model *invents* a value.
 
 ```
-"I am 67 years old, a widow living in a village in Telangana. My son sends me about ₹3,000 a month."
+"My name is Lakshmi, I'm 48 and a widow. I work in the fields as a daily labourer in Andhra Pradesh."
 
-{"age": 67, "gender": "female", "state": "Telangana", "area": "rural", "marital_status": "widowed",
- "annual_income_inr": 36000, "category": null, "disability_percent": null, "bpl_card": null, "occupation": null}
+{"age": 48, "gender": "female", "state": "Andhra Pradesh", "area": null, "marital_status": "widowed",
+ "annual_income_inr": null, "category": null, "disability_percent": null, "bpl_card": null,
+ "occupation": "daily_wage_worker"}
 ```
+
+(An actual output from the final test set. Gender comes from the word "widow"; area, income and the rest are
+`null` because the message does not say.)
 
 Ten fields: age, gender, state, area (rural/urban), marital status, annual household income (monthly figures are
 multiplied by 12), category (general/OBC/SC/ST), disability percent (`0` means "I have no disability", `null` means
