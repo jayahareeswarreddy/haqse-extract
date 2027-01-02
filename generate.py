@@ -40,7 +40,8 @@ EN = {
     "area:rural": {"any": ["I live in a village", "we live in a rural area", "our home is in a rural area",
                            "my village is small and far from town"]},
     "area:urban": {"any": ["I live in the city", "we live in an urban area", "our house is in a city"]},
-    "marital:married": {"any": ["I am married", "I'm married with two children", "my spouse and I live together"]},
+    "marital:married": {"any": ["I am married", "I'm married with two children", "my spouse and I live together",
+                                "my spouse does not work", "I live with my spouse and our kids"]},
     "marital:unmarried": {"any": ["I am unmarried", "I'm single and have never been married", "I have not married"]},
     "marital:widowed": {
         "any": ["my spouse passed away", "I lost my spouse a few years ago"],
@@ -97,7 +98,8 @@ HI = {
         "m": ["मैं शहर में रहता हूँ"],
         "f": ["मैं शहर में रहती हूँ"],
     },
-    "marital:married": {"any": ["मेरी शादी हो चुकी है", "मैं विवाहित हूँ"]},
+    "marital:married": {"any": ["मेरी शादी हो चुकी है", "मैं विवाहित हूँ", "मेरे जीवनसाथी काम नहीं करते",
+                                "मेरे जीवनसाथी और बच्चे मेरे साथ रहते हैं"]},
     "marital:unmarried": {"any": ["मेरी शादी नहीं हुई है", "मैं अविवाहित हूँ"]},
     "marital:widowed": {
         "any": ["मेरे जीवनसाथी का देहांत हो चुका है"],
@@ -169,6 +171,17 @@ EN_FILLERS = ["Hello,", "Sir,", "Please help me.", "I need to know which schemes
               "The village office said to apply online."]
 HI_FILLERS = ["नमस्ते,", "कृपया मदद करें।", "मुझे जानना है कि मुझे कौन सी योजना मिल सकती है।",
               "पड़ोसी ने कहा कि यहाँ पूछ लो।", "ऑनलाइन आवेदन करना है।"]
+
+# Sentences with no fact in them. They must never produce a field (v2 read "all is well in the family"
+# as married and not disabled).
+EN_NOFACT = ["Everything is fine at home.", "We manage somehow.", "I am worried about the future.",
+             "It has been a hard year.", "I do not know where to start.", "Life goes on."]
+HI_NOFACT = ["परिवार में सब ठीक है।", "घर में सब ठीक चल रहा है।", "आगे की चिंता रहती है।",
+             "यह साल बहुत कठिन रहा।", "समझ नहीं आ रहा कहाँ से शुरू करूँ।", "गुज़ारा किसी तरह चल रहा है।"]
+EN_REQUESTS = ["Please tell me about pension schemes.", "Which schemes can I apply for?",
+               "I want to know about government help.", "Is there any scheme for people like us?"]
+HI_REQUESTS = ["पेंशन योजनाओं के बारे में बताइए।", "कौन सी योजनाएँ उपलब्ध हैं?",
+               "सरकारी मदद के बारे में जानकारी चाहिए।", "हमारे जैसे लोगों के लिए कोई योजना है क्या?"]
 
 ONES = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]
 TENS = {2: "twenty", 3: "thirty", 4: "forty", 5: "fifty", 6: "sixty", 7: "seventy", 8: "eighty", 9: "ninety"}
@@ -354,6 +367,10 @@ def make_example(rng, lang):
             n=n, st2=(rng.choice(others) if lang == "en" else STATES[rng.choice(others)]),
             x=rng.randrange(5000, 90000, 500)).rstrip(".।"))
 
+    if rng.random() < 0.22:
+        sentence = rng.choice(EN_NOFACT if lang == "en" else HI_NOFACT).rstrip(".।")
+        clauses.insert(rng.randrange(len(clauses) + 1), sentence)
+
     stop = "." if lang == "en" else "।"
     if lang == "en":
         body = rng.choice([". ", ". ", ", and ", "; "]).join(c[0].upper() + c[1:] if c else c for c in clauses)
@@ -370,18 +387,27 @@ def make_example(rng, lang):
             text = text.lower()
         if rng.random() < 0.15:
             text = text.replace(".", "").replace(",", "")
-    elif rng.random() < 0.1:
+    elif rng.random() < 0.25:
         text = text.translate(DEVANAGARI)
 
     assert not validate(label), (label, validate(label))
     return {"lang": lang, "text": text, "label": label}
 
 
+def make_empty_example(rng, lang):
+    """A message that states no fact. The answer is {}: nothing must be invented."""
+    en = lang == "en"
+    pool = (EN_FILLERS + EN_NOFACT + EN_REQUESTS) if en else (HI_FILLERS + HI_NOFACT + HI_REQUESTS)
+    parts = rng.sample(pool, rng.randint(1, 3))
+    return {"lang": lang, "text": " ".join(parts), "label": empty()}
+
+
 def build(n, seed, avoid=frozenset()):
     rng = random.Random(seed)
     seen, rows = set(avoid), []
     while len(rows) < n:
-        row = make_example(rng, "en" if rng.random() < 0.5 else "hi")
+        lang = "en" if rng.random() < 0.5 else "hi"
+        row = make_empty_example(rng, lang) if rng.random() < 0.05 else make_example(rng, lang)
         if row["text"] in seen:
             continue
         seen.add(row["text"])

@@ -1,0 +1,259 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "adapter": "adapters/v2",
+ "prompt_version": 2,
+ "results": {
+  "test_v3": {
+   "summary": {
+    "n": 8,
+    "strict_valid_rate": 0.875,
+    "parseable_rate": 1.0,
+    "exact_match": 0.625,
+    "field_accuracy": 0.9625,
+    "recall_of_stated": 0.9615,
+    "wrong_value_rate": 0.0385,
+    "hallucination_rate": 0.037
+   },
+   "fields": {
+    "age": {
+     "accuracy": 1.0,
+     "recall": 1.0,
+     "hallucination": 0.0
+    },
+    "gender": {
+     "accuracy": 0.875,
+     "recall": 1.0,
+     "hallucination": 0.1429
+    },
+    "state": {
+     "accuracy": 1.0,
+     "recall": 1.0,
+     "hallucination": 0.0
+    },
+    "area": {
+     "accuracy": 1.0,
+     "recall": 1.0,
+     "hallucination": 0.0
+    },
+    "marital_status": {
+     "accuracy": 1.0,
+     "recall": 1.0,
+     "hallucination": 0.0
+    },
+    "annual_income_inr": {
+     "accuracy": 1.0,
+     "recall": 1.0,
+     "hallucination": 0.0
+    },
+    "category": {
+     "accuracy": 1.0,
+     "recall": 1.0,
+     "hallucination": 0.0
+    },
+    "disability_percent": {
+     "accuracy": 0.875,
+     "recall": 1.0,
+     "hallucination": 0.1429
+    },
+    "bpl_card": {
+     "accuracy": 1.0,
+     "recall": null,
+     "hallucination": 0.0
+    },
+    "occupation": {
+     "accuracy": 0.875,
+     "recall": 0.75,
+     "hallucination": 0.0
+    }
+   },
+   "breakdown": {
+    "lang:en": {
+     "n": 8,
+     "exact_match": 0.625,
+     "field_accuracy": 0.9625,
+     "hallucination_rate": 0.037
+    },
+    "probe:distractor": {
+     "n": 1,
+     "exact_match": 1.0,
+     "field_accuracy": 1.0,
+     "hallucination_rate": 0.0
+    },
+    "probe:empty": {
+     "n": 1,
+     "exact_match": 0.0,
+     "field_accuracy": 0.9,
+     "hallucination_rate": 0.1
+    },
+    "probe:newstate": {
+     "n": 6,
+     "exact_match": 0.6667,
+     "field_accuracy": 0.9667,
+     "hallucination_rate": 0.0286
+    }
+   },
+   "cpu": {
+    "examples": 8,
+    "seconds_per_example": 28.3,
+    "tokens_written_per_example": 68.5,
+    "prompt_tokens": 136,
+    "tokens_per_second": 2.42,
+    "threads": 12
+   },
+   "examples": [
+    {
+     "id": "v3-0",
+     "lang": "en",
+     "probe": "newstate",
+     "text": "I'm Ravi, 52, from Sikkim. I grow cardamom on our family land and we earn about 90,000 rupees a year.",
+     "gold": {
+      "age": 52,
+      "gender": null,
+      "state": "Sikkim",
+      "area": null,
+      "marital_status": null,
+      "annual_income_inr": 90000,
+      "category": null,
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": "farmer"
+     },
+     "output": "{\"age\": 52, \"gender\": null, \"state\": \"Sikkim\", \"area\": null, \"marital_status\": null, \"annual_income_inr\": 90000, \"category\": null, \"disability_percent\": null, \"bpl_card\": null, \"occupation\": \"farmer\"}"
+    },
+    {
+     "id": "v3-1",
+     "lang": "en",
+     "probe": "newstate",
+     "text": "Widowed three years ago. I'm 64 and live in Goa with my daughter's family.",
+     "gold": {
+      "age": 64,
+      "gender": null,
+      "state": "Goa",
+      "area": null,
+      "marital_status": "widowed",
+      "annual_income_inr": null,
+      "category": null,
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": null
+     },
+     "output": "{\"age\": 64, \"gender\": \"female\", \"state\": \"Goa\", \"area\": null, \"marital_status\": \"widowed\", \"annual_income_inr\": null, \"category\": null, \"disability_percent\": null, \"bpl_card\": null, \"occupation\": null}"
+    },
+    {
+     "id": "v3-2",
+     "lang": "en",
+     "probe": "newstate",
+     "text": "I am a 38 year old woman living in Nagaland. I work as a nurse in a private clinic. My monthly pay is 22,000.",
+     "gold": {
+      "age": 38,
+      "gender": "female",
+      "state": "Nagaland",
+      "area": null,
+      "marital_status": null,
+      "annual_income_inr": 264000,
+      "category": null,
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": "salaried"
+     },
+     "output": "{\"age\": 38, \"gender\": \"female\", \"state\": \"Nagaland\", \"area\": null, \"marital_status\": null, \"annual_income_inr\": 264000, \"category\": null, \"disability_percent\": null, \"bpl_card\": null, \"occupation\": \"nurse\"}"
+    },
+    {
+     "id": "v3-3",
+     "lang": "en",
+     "probe": "empty",
+     "text": "Hello, I would like some help. Nothing much to tell really; life goes on.",
+     "gold": {
+      "age": null,
+      "gender": null,
+      "state": null,
+      "area": null,
+      "marital_status": null,
+      "annual_income_inr": null,
+      "category": null,
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": null
+     },
+     "output": "{\"age\": null, \"gender\": null, \"state\": null, \"area\": null, \"marital_status\": null, \"annual_income_inr\": null, \"category\": null, \"disability_percent\": 0, \"bpl_card\": null, \"occupation\": null}"
+    },
+    {
+     "id": "v3-4",
+     "lang": "en",
+     "probe": "newstate",
+     "text": "I live in a village near Shimla in Himachal Pradesh. I am 71 and retired from the army.",
+     "gold": {
+      "age": 71,
+      "gender": null,
+      "state": "Himachal Pradesh",
+      "area": "rural",
+      "marital_status": null,
+      "annual_income_inr": null,
+      "category": null,
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": "retired"
+     },
+     "output": "{\"age\": 71, \"gender\": null, \"state\": \"Himachal Pradesh\", \"area\": \"rural\", \"marital_status\": null, \"annual_income_inr\": null, \"category\": null, \"disability_percent\": null, \"bpl_card\": null, \"occupation\": \"retired\"}"
+    },
+    {
+     "id": "v3-5",
+     "lang": "en",
+     "probe": "newstate",
+     "text": "OBC. Unmarried. 26. Unemployed. Tripura.",
+     "gold": {
+      "age": 26,
+      "gender": null,
+      "state": "Tripura",
+      "area": null,
+      "marital_status": "unmarried",
+      "annual_income_inr": null,
+      "category": "obc",
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": "unemployed"
+     },
+     "output": "{\"age\": 26, \"gender\": null, \"state\": \"Tripura\", \"area\": null, \"marital_status\": \"unmarried\", \"annual_income_inr\": null, \"category\": \"obc\", \"disability_percent\": null, \"bpl_card\": null, \"occupation\": \"unemployed\"}"
+    },
+    {
+     "id": "v3-6",
+     "lang": "en",
+     "probe": "distractor",
+     "text": "My neighbour told me his pension is 8,000 a month. I am 59 and I do not get any pension.",
+     "gold": {
+      "age": 59,
+      "gender": null,
+      "state": null,
+      "area": null,
+      "marital_status": null,
+      "annual_income_inr": null,
+      "category": null,
+      "disability_percent": null,
+      "bpl_card": null,
+      "occupation": null
+     },
+     "output": "{\"age\": 59, \"gender\": null, \"state\": null, \"area\": null, \"marital_status\": null, \"annual_income_inr\": null, \"category\": null, \"disability_percent\": null, \"bpl_card\": null, \"occupation\": null}"
+    },
+    {
+     "id": "v3-7",
+     "lang": "en",
+     "probe": "newstate",
+     "text": "I have 45% disability from polio. I am 50, live in Manipur and my family earns 7,000 rupees per month.",
+     "gold": {
+      "age": 50,
+      "gender": null,
+      "state": "Manipur",
+      "area": null,
+      "marital_status": null,
+      "annual_income_inr": 84000,
+      "category": null,
+      "disability_percent": 45,
+      "bpl_card": null,
+      "occupation": null
+     },
+     "output": "{\"age\": 50, \"gender\": null, \"state\": \"Manipur\", \"area\": null, \"marital_status\": null, \"annual_income_inr\": 84000, \"category\": null, \"disability_percent\": 45, \"bpl_card\": null, \"occupation\": null}"
+    }
+   ]
+  }
+ }
+}

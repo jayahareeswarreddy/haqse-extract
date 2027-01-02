@@ -62,9 +62,27 @@ STATES = {
     "Uttar Pradesh": "उत्तर प्रदेश",
     "Uttarakhand": "उत्तराखंड",
     "West Bengal": "पश्चिम बंगाल",
+    # added in v3 (v1 and v2 knew only the twenty above)
+    "Arunachal Pradesh": "अरुणाचल प्रदेश",
+    "Goa": "गोवा",
+    "Himachal Pradesh": "हिमाचल प्रदेश",
+    "Manipur": "मणिपुर",
+    "Meghalaya": "मेघालय",
+    "Mizoram": "मिज़ोरम",
+    "Nagaland": "नागालैंड",
+    "Sikkim": "सिक्किम",
+    "Tripura": "त्रिपुरा",
+    "Jammu and Kashmir": "जम्मू और कश्मीर",
+    "Ladakh": "लद्दाख",
+    "Puducherry": "पुदुचेरी",
+    "Chandigarh": "चंडीगढ़",
+    "Andaman and Nicobar Islands": "अंडमान और निकोबार द्वीप समूह",
+    "Lakshadweep": "लक्षद्वीप",
+    "Dadra and Nagar Haveli and Daman and Diu": "दादरा और नगर हवेली और दमन और दीव",
 }
 
-SYSTEM_PROMPT = (
+# The prompt v1 and v2 were trained with (full output: every key, null when not stated).
+PROMPT_V2 = (
     "Extract the facts the person states about themselves as one JSON object with "
     "exactly these keys: " + ", ".join(FIELDS) + ". "
     "Use null for anything not stated. Never guess. "
@@ -73,6 +91,15 @@ SYSTEM_PROMPT = (
     "Ignore facts about other people. Reply with the JSON object only."
 )
 
+# v3: compact output. Only the facts the text states are written, so the reply is about a quarter as long.
+SYSTEM_PROMPT = (
+    "Extract the facts the person states about themselves as one JSON object. "
+    "Use only these keys: " + ", ".join(FIELDS) + ". "
+    "Include a key only if the text states it; leave out everything else, and never guess. "
+    "annual_income_inr is the household income per year in rupees. "
+    "disability_percent is 0 when the person says they have no disability. "
+    "Ignore facts about other people. Reply with the JSON object only, or {} if nothing is stated."
+)
 
 DETAILED_PROMPT = SYSTEM_PROMPT + (
     "\n\nAllowed values (use these exact strings):\n"
@@ -83,7 +110,7 @@ DETAILED_PROMPT = SYSTEM_PROMPT + (
     + "\nA monthly income must be multiplied by 12. 'Single' means unmarried."
     + '\n\nExample: "I am a 67 year old widow in a village in Telangana. My son sends me 3000 rupees a month." ->\n'
     + '{"age": 67, "gender": "female", "state": "Telangana", "area": "rural", "marital_status": "widowed", '
-    + '"annual_income_inr": 36000, "category": null, "disability_percent": null, "bpl_card": null, "occupation": null}'
+    + '"annual_income_inr": 36000}'
 )
 
 
@@ -126,23 +153,31 @@ def to_json(label):
     return json.dumps({f: label.get(f) for f in FIELDS}, ensure_ascii=False)
 
 
+def to_compact_json(label):
+    """The v3 target text: only the stated fields, in the fixed key order. {} when nothing is stated."""
+    return json.dumps({f: label[f] for f in FIELDS if label.get(f) is not None}, ensure_ascii=False)
+
+
 def parse_output(text):
-    """Parse a model reply into a label dict, or None if it is not a valid one."""
+    """Parse a model reply (compact or full) into a label dict, or None if it is not a valid one.
+    Missing keys count as not stated."""
     text = text.strip()
     text = re.sub(r"^```(?:json)?|```$", "", text, flags=re.IGNORECASE | re.MULTILINE).strip()
     try:
         obj = json.loads(text)
     except ValueError:
         return None
-    if isinstance(obj, dict) and set(obj) == set(FIELDS):
-        obj = {f: obj[f] for f in FIELDS}
+    if isinstance(obj, dict) and set(obj) <= set(FIELDS):
+        obj = {f: obj.get(f) for f in FIELDS}
     return obj if not validate(obj) else None
 
 
-def build_messages(text, detailed=False):
-    """The chat the model sees. Training uses the short prompt; the strongest
-    baseline gets the detailed one (allowed values and a worked example)."""
+def build_messages(text, detailed=False, version=3):
+    """The chat the model sees. Training uses the short prompt of its own version; the strongest
+    baseline gets the detailed one (allowed values and a worked example). version=2 reproduces
+    the prompt v1 and v2 were trained with."""
+    system = PROMPT_V2 if version == 2 else (DETAILED_PROMPT if detailed else SYSTEM_PROMPT)
     return [
-        {"role": "system", "content": DETAILED_PROMPT if detailed else SYSTEM_PROMPT},
+        {"role": "system", "content": system},
         {"role": "user", "content": text},
     ]

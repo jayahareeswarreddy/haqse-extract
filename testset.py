@@ -177,6 +177,107 @@ FINAL_CASES = [
 ]
 
 
+# ---------------------------------------------------------------------------
+# v3 final test set: 50 new cases, written BEFORE the v3 model was trained or scored. The 32 cases above
+# were used to diagnose v2's mistakes, so for v3 they are a second development set; these 50 are the
+# headline numbers. They cover the kinds of mistake v2 made (Devanagari digits, sentences that state
+# nothing, spouse-implied marriage, similar state names) and states v1 and v2 never saw.
+# ---------------------------------------------------------------------------
+V3_CASES = [
+    # ---- English ------------------------------------------------------------
+    ("en", "I'm Ravi, 52, from Sikkim. I grow cardamom on our family land and we earn about 90,000 rupees a year.",
+     L(age=52, state="Sikkim", annual_income_inr=90000, occupation="farmer"), "newstate"),
+    ("en", "Widowed three years ago. I'm 64 and live in Goa with my daughter's family.",
+     L(age=64, state="Goa", marital_status="widowed"), "newstate"),
+    ("en", "I am a 38 year old woman living in Nagaland. I work as a nurse in a private clinic. My monthly pay is 22,000.",
+     L(age=38, gender="female", state="Nagaland", annual_income_inr=264000, occupation="salaried"), "newstate"),
+    ("en", "Hello, I would like some help. Nothing much to tell really; life goes on.", L(), "empty"),
+    ("en", "I live in a village near Shimla in Himachal Pradesh. I am 71 and retired from the army.",
+     L(age=71, state="Himachal Pradesh", area="rural", occupation="retired"), "newstate"),
+    ("en", "OBC. Unmarried. 26. Unemployed. Tripura.",
+     L(age=26, state="Tripura", marital_status="unmarried", category="obc", occupation="unemployed"), "newstate"),
+    ("en", "My neighbour told me his pension is 8,000 a month. I am 59 and I do not get any pension.", L(age=59), "distractor"),
+    ("en", "I have 45% disability from polio. I am 50, live in Manipur and my family earns 7,000 rupees per month.",
+     L(age=50, state="Manipur", annual_income_inr=84000, disability_percent=45), "newstate"),
+    ("en", "We are a SC family in an urban area of Chandigarh. Household income is 4 lakh a year and we do have a BPL card.",
+     L(state="Chandigarh", area="urban", annual_income_inr=400000, category="sc", bpl_card=True), "newstate"),
+    ("en", "I am divorced and I take care of my two children by myself. I work as a daily wage labourer at a brick kiln, around 300 rupees a day.",
+     L(marital_status="divorced", occupation="daily_wage_worker"), "ambiguity"),
+    ("en", "Student here, 21, studying engineering in Meghalaya. Our family earns about 10,000 a month.",
+     L(age=21, state="Meghalaya", annual_income_inr=120000, occupation="student"), "newstate"),
+    ("en", "I am a widow from Mizoram, seventy-two years old, and I have no disability.",
+     L(age=72, gender="female", state="Mizoram", marital_status="widowed", disability_percent=0), "gender_cue"),
+    ("en", "My husband passed away last year. I'm 45 and I run a small tailoring shop in Puducherry.",
+     L(age=45, gender="female", state="Puducherry", marital_status="widowed", occupation="self_employed"), "gender_cue"),
+    ("en", "Income: 18,000/month. Occupation: salaried. Age 34. Married. State: Haryana. Category: General.",
+     L(age=34, state="Haryana", marital_status="married", annual_income_inr=216000, category="general", occupation="salaried"), "format"),
+    ("en", "I live in the city in Andhra Pradesh and I am 66. My son sends money sometimes but I won't say how much.",
+     L(age=66, state="Andhra Pradesh", area="urban"), "noinfo"),
+    ("en", "I am male, 47, a farmer in Punjab. We have no BPL card.",
+     L(age=47, gender="male", state="Punjab", bpl_card=False, occupation="farmer"), "negation"),
+    ("en", "From Ladakh, a village far from Leh. Age 57. I look after sheep and a small field.",
+     L(age=57, state="Ladakh", area="rural", occupation="farmer"), "newstate"),
+    ("en", "We are ST, we live in a village in Chhattisgarh, and my spouse and I earn 6000 rupees a month between us.",
+     L(state="Chhattisgarh", area="rural", marital_status="married", annual_income_inr=72000, category="st"), "spouse"),
+    ("en", "I'm 30, a homemaker, married, living in Kerala.",
+     L(age=30, state="Kerala", marital_status="married", occupation="homemaker"), "format"),
+    ("en", "I don't have a job and I never went to school. I'm 41.", L(age=41, occupation="unemployed"), "format"),
+    ("en", "I live alone in Odisha. I'm 70 and I have a BPL card.", L(age=70, state="Odisha", bpl_card=True), "noinfo"),
+    ("en", "Family income is below 1 lakh.", L(), "ambiguity"),
+    ("en", "I'm a government school teacher, 55, living in an urban area of Gujarat, earning 45,000 per month, married.",
+     L(age=55, state="Gujarat", area="urban", marital_status="married", annual_income_inr=540000, occupation="salaried"), "format"),
+    ("en", "My disability certificate says 80 percent. I am 29 and unmarried, and I live in Jharkhand.",
+     L(age=29, state="Jharkhand", marital_status="unmarried", disability_percent=80), "format"),
+    ("en", "Please check my eligibility. Name Suresh, mobile 9800000012, age 62, Telangana.", L(age=62, state="Telangana"), "format"),
+    # ---- Hindi --------------------------------------------------------------
+    ("hi", "मेरी उम्र ४८ साल है और मैं सिक्किम में रहता हूँ।", L(age=48, gender="male", state="Sikkim"), "digits"),
+    ("hi", "मैं एक गृहिणी हूँ, ३६ साल की। हम गोवा में रहते हैं।",
+     L(age=36, gender="female", state="Goa", occupation="homemaker"), "digits"),
+    ("hi", "नमस्ते। मुझे कुछ जानकारी चाहिए। परिवार में सब ठीक है।", L(), "noinfo"),
+    ("hi", "मैं विधवा हूँ, उम्र ६८ वर्ष, हिमाचल प्रदेश के गाँव में रहती हूँ। मुझे कोई विकलांगता नहीं है।",
+     L(age=68, gender="female", state="Himachal Pradesh", area="rural", marital_status="widowed", disability_percent=0), "digits"),
+    ("hi", "हम ओबीसी हैं और हमारे घर की मासिक आय 8000 रुपये है। हम अरुणाचल प्रदेश में रहते हैं।",
+     L(state="Arunachal Pradesh", annual_income_inr=96000, category="obc"), "newstate"),
+    ("hi", "मैं बेरोज़गार हूँ। मेरी शादी नहीं हुई है। उम्र २५ साल।",
+     L(age=25, marital_status="unmarried", occupation="unemployed"), "digits"),
+    ("hi", "मेरा पड़ोसी महीने में 20000 रुपये कमाता है। मेरी कोई पक्की आमदनी नहीं है। मैं 55 साल का हूँ।",
+     L(age=55, gender="male"), "distractor"),
+    ("hi", "मैं मज़दूरी करता हूँ, रोज़ के 400 रुपये मिलते हैं। उत्तर प्रदेश से हूँ, उम्र 40 साल।",
+     L(age=40, gender="male", state="Uttar Pradesh", occupation="daily_wage_worker"), "ambiguity"),
+    ("hi", "हम त्रिपुरा के शहर में रहते हैं। मेरे जीवनसाथी काम नहीं करते। मैं पेंशन के लिए पूछ रहा हूँ।",
+     L(gender="male", state="Tripura", area="urban", marital_status="married"), "spouse"),
+    ("hi", "मेरा बेटा 28 साल का है और बेंगलुरु में नौकरी करता है। मैं 61 साल की हूँ और विधवा हूँ।",
+     L(age=61, gender="female", marital_status="widowed"), "distractor"),
+    ("hi", "मैं किसान हूँ, महाराष्ट्र के गाँव में रहता हूँ, साल भर में करीब 1.8 लाख रुपये कमाता हूँ।",
+     L(gender="male", state="Maharashtra", area="rural", annual_income_inr=180000, occupation="farmer"), "gender_cue"),
+    ("hi", "हमारे पास बीपीएल कार्ड है और हम अनुसूचित जनजाति से हैं।", L(category="st", bpl_card=True), "format"),
+    ("hi", "मैं 33 साल की हूँ, तलाकशुदा हूँ और किसी दफ़्तर में क्लर्क हूँ।",
+     L(age=33, gender="female", marital_status="divorced", occupation="salaried"), "gender_cue"),
+    ("hi", "मुझे 60 प्रतिशत विकलांगता है। मैं नगालैंड में रहती हूँ और मेरी उम्र 44 साल है।",
+     L(age=44, gender="female", state="Nagaland", disability_percent=60), "newstate"),
+    ("hi", "मेरी आमदनी का कोई ठिकाना नहीं है, कभी कुछ आता है कभी कुछ नहीं।", L(), "noinfo"),
+    ("hi", "मैं सेवानिवृत्त शिक्षक हूँ, ७४ साल का, चंडीगढ़ में रहता हूँ।",
+     L(age=74, gender="male", state="Chandigarh", occupation="retired"), "digits"),
+    ("hi", "हमारी सालाना कमाई ९५००० रुपये है। हम शहर में रहते हैं।", L(area="urban", annual_income_inr=95000), "digits"),
+    ("hi", "मैं 27 साल की छात्रा हूँ और मणिपुर से हूँ। मेरे पिता किसान हैं।",
+     L(age=27, gender="female", state="Manipur", occupation="student"), "distractor"),
+    ("hi", "मेरी शादी हो चुकी है, दो बच्चे हैं और हम लद्दाख के एक गाँव में रहते हैं।",
+     L(state="Ladakh", area="rural", marital_status="married"), "newstate"),
+    ("hi", "मैं 66 साल का हूँ। मुझे कोई बीपीएल कार्ड नहीं मिला है।", L(age=66, gender="male", bpl_card=False), "negation"),
+    ("hi", "हम सामान्य वर्ग से हैं, पंजाब में रहते हैं और घर में सब कुछ ठीक है।",
+     L(state="Punjab", category="general"), "noinfo"),
+    ("hi", "मैं अपनी छोटी सी दुकान चलाती हूँ। उम्र 52 साल।",
+     L(age=52, gender="female", occupation="self_employed"), "gender_cue"),
+    ("hi", "मेरे घर की मासिक आमदनी १५००० रुपये है और मैं जम्मू और कश्मीर में रहता हूँ।",
+     L(gender="male", state="Jammu and Kashmir", annual_income_inr=180000), "digits"),
+    ("hi", "कृपया बताइए कि मुझे कौन सी पेंशन मिल सकती है।", L(), "empty"),
+    ("hi", "मैं ५० साल की महिला हूँ, गाँव में रहती हूँ और मज़दूरी करती हूँ।",
+     L(age=50, gender="female", area="rural", occupation="daily_wage_worker"), "digits"),
+]
+assert len(V3_CASES) == 50, len(V3_CASES)
+
+
+
 def write_cases(path, cases, prefix):
     problems = 0
     with open(path, "w", encoding="utf-8") as fh:
@@ -193,11 +294,13 @@ def write_cases(path, cases, prefix):
 def main():
     out = Path("data")
     out.mkdir(exist_ok=True)
-    problems = write_cases(out / "test.jsonl", CASES, "test") + write_cases(out / "test_final.jsonl", FINAL_CASES, "final")
+    problems = (write_cases(out / "test.jsonl", CASES, "test")
+                + write_cases(out / "test_final.jsonl", FINAL_CASES, "final")
+                + write_cases(out / "test_v3.jsonl", V3_CASES, "v3"))
     count = lambda cases, lang: sum(1 for c in cases if c[0] == lang)
-    print(f"dev test: {len(CASES)} cases (en {count(CASES, 'en')}, hi {count(CASES, 'hi')}); "
-          f"final test: {len(FINAL_CASES)} cases (en {count(FINAL_CASES, 'en')}, hi {count(FINAL_CASES, 'hi')}); "
-          f"{problems} invalid labels")
+    for name, cases in (("dev set A", CASES), ("dev set B (v2 final)", FINAL_CASES), ("v3 final", V3_CASES)):
+        print(f"{name}: {len(cases)} cases (en {count(cases, 'en')}, hi {count(cases, 'hi')})")
+    print(f"{problems} invalid labels")
     if problems:
         raise SystemExit(1)
 

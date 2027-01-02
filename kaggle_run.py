@@ -1,4 +1,4 @@
-"""Entry point for the Kaggle GPU notebook: train, then score base and tuned models.
+"""Entry point for the Kaggle GPU notebook: train v3, then score the untuned model, v2 and v3.
 
 Kaggle mounts the project (this folder, uploaded as a dataset) read-only under
 /kaggle/input, so it is copied to /kaggle/working first. Everything worth keeping
@@ -31,17 +31,18 @@ os.environ["TOKENIZERS_PARALLELISM"] = "false"
 sh("pip install -q -U peft bitsandbytes accelerate datasets")
 sh("nvidia-smi --query-gpu=name,memory.total --format=csv")
 
-# The v1 adapter is uploaded flat (Kaggle datasets skip subfolders); rebuild its folder.
-os.makedirs("adapters/v1", exist_ok=True)
-for name in glob.glob("v1_*"):
-    shutil.move(name, "adapters/v1/" + name[len("v1_"):])
+# The v2 adapter is uploaded flat (Kaggle datasets skip subfolders); rebuild its folder.
+os.makedirs("adapters/v2", exist_ok=True)
+for name in glob.glob("v2_*"):
+    shutil.move(name, "adapters/v2/" + name[len("v2_"):])
 
 sh("python train.py --out out --epochs 1")
-tests = "data/test.jsonl data/test_final.jsonl"
+tests = "data/test.jsonl data/test_final.jsonl data/test_v3.jsonl"
 sh(f"python evaluate.py --name base --batch-size 16 --data {tests}")
 sh(f"python evaluate.py --name base-detailed-prompt --detailed-prompt --batch-size 16 --data {tests}")
-sh(f"python evaluate.py --name v1 --adapter adapters/v1 --batch-size 16 --data {tests}")
-sh(f"python evaluate.py --name v2 --adapter out/adapter --batch-size 16 --data data/val.jsonl {tests}")
+# v2 was trained with the full-output prompt, so it is scored with that prompt
+sh(f"python evaluate.py --name v2 --adapter adapters/v2 --prompt-version 2 --batch-size 16 --data {tests}")
+sh(f"python evaluate.py --name v3 --adapter out/adapter --batch-size 16 --data data/val.jsonl {tests}")
 
 shutil.copytree("out/adapter", f"{WORK}/adapter", dirs_exist_ok=True)
 shutil.copy("out/train_log.json", f"{WORK}/train_log.json")

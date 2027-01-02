@@ -44,3 +44,34 @@ def test_parse_output_rejects_prose_and_invalid_values():
     bad = json.loads(to_json(empty()))
     bad["age"] = "sixty"
     assert parse_output(json.dumps(bad)) is None
+
+
+def test_compact_json_keeps_only_stated_fields_in_order():
+    from schema import to_compact_json
+    label = empty()
+    label.update(state="Goa", age=64, disability_percent=0)
+    assert to_compact_json(label) == '{"age": 64, "state": "Goa", "disability_percent": 0}'
+    assert to_compact_json(empty()) == "{}"
+
+
+def test_parse_output_accepts_compact_and_full_replies_and_treats_missing_as_null():
+    from schema import to_compact_json
+    label = empty()
+    label.update(age=64, state="Goa")
+    assert parse_output(to_compact_json(label)) == label
+    assert parse_output(to_json(label)) == label
+    assert parse_output("{}") == empty()
+
+
+def test_parse_output_rejects_unknown_keys_and_bad_values_in_compact_form():
+    assert parse_output('{"nickname": "x"}') is None
+    assert parse_output('{"state": "Atlantis"}') is None
+    assert parse_output('{"age": "sixty"}') is None
+
+
+def test_both_prompt_versions_are_available_and_differ():
+    from schema import PROMPT_V2, SYSTEM_PROMPT, build_messages
+    assert build_messages("hi", version=2)[0]["content"] == PROMPT_V2
+    assert build_messages("hi")[0]["content"] == SYSTEM_PROMPT
+    assert "leave out" in SYSTEM_PROMPT and "exactly these keys" in PROMPT_V2
+    assert build_messages("hi", detailed=True)[0]["content"].startswith(SYSTEM_PROMPT)

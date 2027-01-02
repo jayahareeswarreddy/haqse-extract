@@ -1,4 +1,4 @@
-"""QLoRA fine-tune of Qwen2.5-1.5B-Instruct for HaqSe-Extract.
+"""QLoRA fine-tune of Qwen2.5-1.5B-Instruct for HaqSe-Extract (v3: the answer is the compact JSON, only stated fields).
 
     python train.py --out out                       # Kaggle T4: 4-bit base + LoRA adapter
     python train.py --out out --no-4bit --model Qwen/Qwen2.5-0.5B-Instruct --max-steps 4 --limit 32   # CPU smoke test
@@ -18,7 +18,7 @@ from datasets import Dataset
 from transformers import (AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig, DataCollatorForSeq2Seq,
                           Trainer, TrainingArguments)
 
-from schema import build_messages, to_json
+from schema import build_messages, to_compact_json
 
 MAX_LEN = 640
 
@@ -26,7 +26,7 @@ MAX_LEN = 640
 def encode(tok, row):
     prompt = tok.apply_chat_template(build_messages(row["text"]), tokenize=False, add_generation_prompt=True)
     prompt_ids = tok(prompt, add_special_tokens=False)["input_ids"]
-    answer_ids = tok(to_json(row["label"]) + tok.eos_token, add_special_tokens=False)["input_ids"]
+    answer_ids = tok(to_compact_json(row["label"]) + tok.eos_token, add_special_tokens=False)["input_ids"]
     ids = (prompt_ids + answer_ids)[:MAX_LEN]
     labels = ([-100] * len(prompt_ids) + answer_ids)[:MAX_LEN]
     return {"input_ids": ids, "attention_mask": [1] * len(ids), "labels": labels}

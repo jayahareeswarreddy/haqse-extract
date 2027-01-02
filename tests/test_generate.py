@@ -31,7 +31,8 @@ def test_gender_is_only_labelled_when_the_text_reveals_it():
 
 def test_unstated_fields_are_null_not_guessed():
     assert any(None in r["label"].values() for r in ROWS)
-    assert all(sum(v is not None for v in r["label"].values()) >= 2 for r in ROWS)
+    stated = [sum(v is not None for v in r["label"].values()) for r in ROWS]
+    assert all(n >= 2 or n == 0 for n in stated)  # ordinary messages state 2+ facts; empty ones state none
 
 
 def test_no_duplicate_texts():
@@ -58,3 +59,34 @@ def test_gender_is_often_revealed_by_wording_alone():
 def test_day_rate_never_becomes_an_income():
     rows = [r for r in ROWS if re.search(r"rupees a day|daily wage is|दिन की मज़दूरी|रोज़ की कमाई", r["text"])]
     assert rows and all(r["label"]["annual_income_inr"] is None for r in rows)
+
+
+def test_some_messages_state_nothing_and_have_an_empty_answer():
+    empty = [r for r in ROWS if all(v is None for v in r["label"].values())]
+    assert len(empty) / len(ROWS) > 0.02
+    assert all(not re.search(r"[0-9०-९]", r["text"]) for r in empty), "a message with no facts has no numbers"
+
+
+def test_sentences_with_no_fact_never_add_a_field():
+    # v2 read "everything is fine in the family" as married and not disabled
+    rows = [r for r in ROWS if "सब ठीक" in r["text"] or "Everything is fine" in r["text"]]
+    assert len(rows) > 20
+    for r in rows:
+        stated = {k for k, v in r["label"].items() if v is not None}
+        # a field may only be present if the message has a clause for it; check the two v2 invented
+        if r["label"]["disability_percent"] is not None:
+            assert re.search(r"disab|विकलांग|%|percent|प्रतिशत", r["text"], re.I), r["text"]
+        if r["label"]["marital_status"] is not None:
+            assert re.search(r"marri|single|unmarried|widow|divorc|spouse|शादी|विवाह|विधव|विधुर|तलाक|जीवनसाथी|पति|पत्नी", r["text"], re.I), r["text"]
+
+
+def test_every_state_and_territory_appears():
+    from schema import STATES
+    seen = {r["label"]["state"] for r in generate.build(3000, seed=5) if r["label"]["state"]}
+    assert seen == set(STATES) and len(STATES) == 36
+
+
+def test_devanagari_digits_are_common_in_hindi():
+    hi = [r for r in ROWS if r["lang"] == "hi"]
+    share = sum(1 for r in hi if re.search(r"[०-९]", r["text"])) / len(hi)
+    assert share > 0.15

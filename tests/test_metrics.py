@@ -72,3 +72,17 @@ def test_bool_is_not_confused_with_int():
     gold = label(bpl_card=True)
     s = score(rows([(gold, json.dumps({**empty(), "bpl_card": 1}))]))["summary"]
     assert s["recall_of_stated"] == 0.0
+
+
+def test_compact_reply_scores_the_same_as_the_full_reply():
+    from schema import to_compact_json
+    gold = label(age=67, state="Telangana")
+    full = score(rows([(gold, to_json(gold))]))["summary"]
+    compact = score(rows([(gold, to_compact_json(gold))]))["summary"]
+    assert full == compact
+    assert compact["exact_match"] == 1.0 and compact["strict_valid_rate"] == 1.0
+
+
+def test_empty_object_is_the_right_answer_for_a_message_with_no_facts():
+    s = score(rows([(empty(), "{}")]))["summary"]
+    assert s["exact_match"] == 1.0 and s["hallucination_rate"] == 0.0

@@ -1,4 +1,4 @@
-"""Live demo: English or Hindi text in, ten-field JSON out (null = not stated). Runs on CPU, about 25 s a reply.
+"""Live demo: English or Hindi text in, ten-field JSON out (null = not stated). Runs on CPU, about 10 s a reply.
 
     pip install gradio torch transformers peft
     python demo/app.py                              # fetches the adapter from the Hugging Face Hub
@@ -26,10 +26,11 @@ model = AutoModelForCausalLM.from_pretrained(BASE, dtype=torch.float32)
 model = PeftModel.from_pretrained(model, ADAPTER).eval()
 
 EXAMPLES = [
-    ["My name is Lakshmi, I'm 48 and a widow. I work in the fields as a daily labourer in Andhra Pradesh."],
+    ["I'm Ravi, 52, from Sikkim. I grow cardamom on our family land and we earn about 90,000 rupees a year."],
     ["I'm a 45 year old farmer from Maharashtra. Household income is around 1.5 lakh per year. We have a BPL card."],
     ["I'm 70. My son is 35 and works in Maharashtra. We live in Uttar Pradesh."],
     ["मेरी उम्र 65 साल है और मैं एक विधवा हूँ। मैं बिहार के एक गाँव में रहती हूँ।"],
+    ["मैं विधवा हूँ, उम्र ६८ वर्ष, हिमाचल प्रदेश के गाँव में रहती हूँ। मुझे कोई विकलांगता नहीं है।"],
     ["Please tell me about pension schemes."],
 ]
 
